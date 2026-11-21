@@ -1080,7 +1080,6 @@
   "Community": "Comunidad",
   "Community translation, some text in English": "Traducción de la comunidad, algunos textos en inglés",
   "Compact": "Compacto",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Compacto ajusta filas, encabezados y la barra lateral; las zonas táctiles mantienen su tamaño.",
   "Compare the samples in daylight and in the evening before ordering.": "Comparar las muestras con luz de día y por la noche antes de pedir.",
   "Comparison": "Comparación",
   "Compatible endpoint": "Endpoint compatible",
@@ -7857,5 +7856,7 @@
   "Find a snippet…": "Buscar un fragmento…",
   "Lines to reuse in billing texts, one per line.": "Líneas para reutilizar en los textos de facturación, una por línea.",
   "Mark tasks billable and write the text for the invoice.": "Marca tareas como facturables y escribe el texto de la factura.",
-  "No snippet matches.": "Ningún fragmento coincide."
+  "No snippet matches.": "Ningún fragmento coincide.",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Compacto ajusta filas y barra lateral; Amplio muestra cada tarea como una tarjeta más grande.",
+  "Roomy": "Amplio"
 }

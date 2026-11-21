@@ -1020,7 +1020,6 @@
   "Communication|icon category": "Communicatie",
   "Community": "Community",
   "Compact": "Compact",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Compact maakt rijen, koppen en de zijbalk compacter; aanrakingsdoelen blijven even groot.",
   "Compare the samples in daylight and in the evening before ordering.": "Vergelijk de stalen overdag en ’s avonds voordat je bestelt.",
   "Comparison": "Vergelijking",
   "Compatible endpoint": "Compatibele eindpunt",
@@ -7857,5 +7856,7 @@
   "Find a snippet…": "Tekstblok zoeken…",
   "Lines to reuse in billing texts, one per line.": "Regels om te hergebruiken in factuurteksten, één per regel.",
   "Mark tasks billable and write the text for the invoice.": "Markeer taken als factureerbaar en schrijf de tekst voor de factuur.",
-  "No snippet matches.": "Geen tekstblok komt overeen."
+  "No snippet matches.": "Geen tekstblok komt overeen.",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Compact maakt rijen en de zijbalk compacter; Ruim toont elke taak als een grotere kaart.",
+  "Roomy": "Ruim"
 }

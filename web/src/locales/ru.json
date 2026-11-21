@@ -1087,7 +1087,6 @@
   "Community": "Сообщество",
   "Community translation, some text in English": "Перевод сообщества, часть текста на английском",
   "Compact": "Компактно",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Компактный вид уплотняет строки, заголовки и боковую панель; области нажатия остаются полного размера.",
   "Compare the samples in daylight and in the evening before ordering.": "Сравните образцы при дневном свете и вечером, прежде чем заказывать.",
   "Comparison": "Сравнение",
   "Compatible endpoint": "Совместимая конечная точка",
@@ -7857,5 +7856,7 @@
   "Find a snippet…": "Найти фрагмент…",
   "Lines to reuse in billing texts, one per line.": "Строки для повторного использования в текстах счетов, по одной в строке.",
   "Mark tasks billable and write the text for the invoice.": "Отмечайте задачи как оплачиваемые и пишите текст для счёта.",
-  "No snippet matches.": "Нет подходящих фрагментов."
+  "No snippet matches.": "Нет подходящих фрагментов.",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Компактный вид уплотняет строки и боковую панель; просторный показывает задачи крупными карточками.",
+  "Roomy": "Просторный"
 }

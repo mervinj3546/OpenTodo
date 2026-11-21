@@ -1089,7 +1089,6 @@
   "Community": "Topluluk",
   "Community translation, some text in English": "Topluluk çevirisi, bazı metinler İngilizce",
   "Compact": "Kompakt",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Kompakt görünüm satırları, başlıkları ve kenar çubuğunu sıkılaştırır; dokunma alanları tam boyutta kalır.",
   "Compare the samples in daylight and in the evening before ordering.": "Sipariş vermeden önce örnekleri gün ışığında ve akşam karşılaştırın.",
   "Comparison": "Karşılaştırma",
   "Compatible endpoint": "Uyumlu uç nokta",
@@ -7857,5 +7856,7 @@
   "Find a snippet…": "Parça bul…",
   "Lines to reuse in billing texts, one per line.": "Fatura metinlerinde yeniden kullanılacak satırlar, her satıra bir tane.",
   "Mark tasks billable and write the text for the invoice.": "Görevleri faturalandırılabilir olarak işaretleyin ve fatura metnini yazın.",
-  "No snippet matches.": "Eşleşen parça yok."
+  "No snippet matches.": "Eşleşen parça yok.",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Kompakt satırları ve kenar çubuğunu sıkılaştırır; Ferah her görevi daha büyük bir kart yapar.",
+  "Roomy": "Ferah"
 }

@@ -1006,7 +1006,6 @@
   "Community": "社区",
   "Community translation, some text in English": "社区翻译，部分文字为英文",
   "Compact": "紧凑",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "紧凑模式会收紧行、标题与侧边栏；触控目标仍保持原尺寸。",
   "Compare the samples in daylight and in the evening before ordering.": "下单前在日光和夜间对比样品。",
   "Comparison": "比较",
   "Compatible endpoint": "兼容端点",
@@ -7857,5 +7856,7 @@
   "Find a snippet…": "查找片段…",
   "Lines to reuse in billing texts, one per line.": "在计费文本中重复使用的行，每行一个。",
   "Mark tasks billable and write the text for the invoice.": "将任务标记为可计费，并填写发票文本。",
-  "No snippet matches.": "没有匹配的片段。"
+  "No snippet matches.": "没有匹配的片段。",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "紧凑模式会收紧行与侧边栏；宽松模式将每个任务显示为更大的卡片。",
+  "Roomy": "宽松"
 }
