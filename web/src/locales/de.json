@@ -1103,7 +1103,7 @@
   "Community": "Community",
   "Community translation, some text in English": "Community-Übersetzung, manche Texte auf Englisch",
   "Compact": "Kompakt",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Kompakt rückt Zeilen, Überschriften und Seitenleiste enger; Touch-Ziele bleiben voll groß.",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Kompakt rückt Zeilen und Seitenleiste enger; Großzügig zeigt jede Aufgabe als größere Karte.",
   "Compare the samples in daylight and in the evening before ordering.": "Die Muster bei Tageslicht und am Abend vergleichen, bevor bestellt wird.",
   "Comparison": "Vergleich",
   "Compatible endpoint": "Kompatibler Endpunkt",
@@ -7933,5 +7933,6 @@
   "Checked in": "Eingecheckt",
   "By weekday": "Nach Wochentag",
   "Up next": "Als Nächstes",
-  "Next seven days": "Nächste sieben Tage"
+  "Next seven days": "Nächste sieben Tage",
+  "Roomy": "Großzügig"
 }

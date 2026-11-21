@@ -48,7 +48,7 @@ import { effectiveSide } from '../lib/appearance'
 import { inlineKey } from '../lib/direction'
 
 const MODE_LABEL = translatedMap<ThemeModePref>({ system: msg('System'), light: msg('Light'), dark: msg('Dark') })
-const DENSITY_LABEL = translatedMap<Density>({ comfortable: msg('Comfortable'), compact: msg('Compact') })
+const DENSITY_LABEL = translatedMap<Density>({ compact: msg('Compact'), comfortable: msg('Comfortable'), roomy: msg('Roomy') })
 const TEXT_SIZE_LABEL = translatedMap<TextSize>({ default: msg('Default'), large: msg('Large'), larger: msg('Larger'), largest: msg('Largest') })
 const TASK_OPEN: readonly TaskOpenPref[] = ['page', 'panel']
 const TASK_OPEN_LABEL = translatedMap<TaskOpenPref>({ page: msg('As a page'), panel: msg('In a side panel') })

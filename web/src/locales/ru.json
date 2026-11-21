@@ -1110,7 +1110,7 @@
   "Community": "Сообщество",
   "Community translation, some text in English": "Перевод сообщества, часть текста на английском",
   "Compact": "Компактно",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Компактный вид уплотняет строки, заголовки и боковую панель; области нажатия остаются полного размера.",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Компактный вид уплотняет строки и боковую панель; просторный показывает задачи крупными карточками.",
   "Compare the samples in daylight and in the evening before ordering.": "Сравните образцы при дневном свете и вечером, прежде чем заказывать.",
   "Comparison": "Сравнение",
   "Compatible endpoint": "Совместимая конечная точка",
@@ -7933,5 +7933,6 @@
   "Checked in": "Отмечено",
   "By weekday": "По дням недели",
   "Up next": "Далее",
-  "Next seven days": "Ближайшие семь дней"
+  "Next seven days": "Ближайшие семь дней",
+  "Roomy": "Просторный"
 }

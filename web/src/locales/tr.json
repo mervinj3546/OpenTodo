@@ -1112,7 +1112,7 @@
   "Community": "Topluluk",
   "Community translation, some text in English": "Topluluk çevirisi, bazı metinler İngilizce",
   "Compact": "Kompakt",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Kompakt görünüm satırları, başlıkları ve kenar çubuğunu sıkılaştırır; dokunma alanları tam boyutta kalır.",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Kompakt satırları ve kenar çubuğunu sıkılaştırır; Ferah her görevi daha büyük bir kart yapar.",
   "Compare the samples in daylight and in the evening before ordering.": "Sipariş vermeden önce örnekleri gün ışığında ve akşam karşılaştırın.",
   "Comparison": "Karşılaştırma",
   "Compatible endpoint": "Uyumlu uç nokta",
@@ -7933,5 +7933,6 @@
   "Checked in": "İşaretlendi",
   "By weekday": "Haftanın gününe göre",
   "Up next": "Sıradaki",
-  "Next seven days": "Önümüzdeki yedi gün"
+  "Next seven days": "Önümüzdeki yedi gün",
+  "Roomy": "Ferah"
 }

@@ -1028,7 +1028,7 @@
   "Community": "社区",
   "Community translation, some text in English": "社区翻译，部分文字为英文",
   "Compact": "紧凑",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "紧凑模式会收紧行、标题与侧边栏；触控目标仍保持原尺寸。",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "紧凑模式会收紧行与侧边栏；宽松模式将每个任务显示为更大的卡片。",
   "Compare the samples in daylight and in the evening before ordering.": "下单前在日光和夜间对比样品。",
   "Comparison": "比较",
   "Compatible endpoint": "兼容端点",
@@ -7933,5 +7933,6 @@
   "Checked in": "已打卡",
   "By weekday": "按星期",
   "Up next": "接下来",
-  "Next seven days": "未来七天"
+  "Next seven days": "未来七天",
+  "Roomy": "宽松"
 }
