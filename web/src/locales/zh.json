@@ -1067,7 +1067,6 @@
   "Community": "社区",
   "Community translation, some text in English": "社区翻译，部分文字为英文",
   "Compact": "紧凑",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "紧凑模式会收紧行、标题与侧边栏；触控目标仍保持原尺寸。",
   "Compare the samples in daylight and in the evening before ordering.": "下单前在日光和夜间对比样品。",
   "Comparison": "比较",
   "Compatible endpoint": "兼容端点",
@@ -8201,5 +8200,7 @@
   "Copy subtasks to project": "将子任务复制到项目",
   "Copied {subtasks} to {target}": "已将 {subtasks} 复制到 {target}",
   "Share with": "共享给",
-  "Nobody": "无人"
+  "Nobody": "无人",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "紧凑模式会收紧行与侧边栏；宽松模式将每个任务显示为更大的卡片。",
+  "Roomy": "宽松"
 }
