@@ -257,7 +257,7 @@ export const SETTINGS_COPY = {
       textSize: { label: msg('Text size') },
       backgroundPicture: { label: msg('Background picture'), description: msg('Stays on this device.'), keywords: ['wallpaper', 'photo', 'image'] },
       priorityCircles: { label: msg('Priority circles'), description: msg('Choose how P1 and P2 look in task lists and details.') },
-      density: { label: msg('Density'), description: msg('Compact tightens rows, headers and the sidebar; touch targets stay full size.') },
+      density: { label: msg('Density'), description: msg('Compact tightens rows and the sidebar; Roomy draws each task as a larger card.') },
       rows: { label: msg('Task rows'), description: msg('Detailed adds the parent task and a line of dates, priority and labels.') },
       titles: { label: msg('Show full task titles'), description: msg('Long titles wrap in lists, boards and Today instead of ending with an ellipsis.'), keywords: ['truncate', 'wrap', 'ellipsis'] },
       deadlineDates: { label: msg('Show deadlines as dates'), keywords: ['countdown', 'deadline'] },

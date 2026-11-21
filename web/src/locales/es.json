@@ -8836,5 +8836,7 @@
   "Counts from the deadline of “{title}”.": "Cuenta desde la fecha límite de «{title}».",
   "Counts from the due date of “{title}”.": "Cuenta desde la fecha de vencimiento de «{title}».",
   "Go to Goals (while Goals is on)": "Ir a Metas (con Metas activado)",
-  "Go to People (while People is on)": "Ir a Personas (con Personas activado)"
+  "Go to People (while People is on)": "Ir a Personas (con Personas activado)",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Compacto ajusta filas y barra lateral; Amplio muestra cada tarea como una tarjeta más grande.",
+  "Roomy": "Amplio"
 }

@@ -8836,5 +8836,7 @@
   "Counts from the deadline of “{title}”.": "Zählt ab der Frist von „{title}“.",
   "Counts from the due date of “{title}”.": "Zählt ab dem Fälligkeitsdatum von „{title}“.",
   "Go to Goals (while Goals is on)": "Zu Vorhaben (wenn Vorhaben an ist)",
-  "Go to People (while People is on)": "Zu Personen (wenn Personen an ist)"
+  "Go to People (while People is on)": "Zu Personen (wenn Personen an ist)",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Kompakt rückt Zeilen und Seitenleiste enger; Großzügig zeigt jede Aufgabe als größere Karte.",
+  "Roomy": "Großzügig"
 }

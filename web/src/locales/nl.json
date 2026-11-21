@@ -8836,5 +8836,7 @@
   "Counts from the deadline of “{title}”.": "Telt vanaf de deadline van ‘{title}’.",
   "Counts from the due date of “{title}”.": "Telt vanaf de geplande datum van ‘{title}’.",
   "Go to Goals (while Goals is on)": "Naar Streefdoelen (als Streefdoelen aan staat)",
-  "Go to People (while People is on)": "Naar Personen (als Personen aan staat)"
+  "Go to People (while People is on)": "Naar Personen (als Personen aan staat)",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Compact maakt rijen en de zijbalk compacter; Ruim toont elke taak als een grotere kaart.",
+  "Roomy": "Ruim"
 }
