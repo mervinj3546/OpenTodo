@@ -9039,5 +9039,7 @@
   "Turn into a project": "In ein Projekt umwandeln",
   "Its subtasks become the project’s tasks": "Ihre Unteraufgaben werden die Aufgaben des Projekts",
   "Turned into a project": "In ein Projekt umgewandelt",
-  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Zur Abschnittsüberschrift der ausgewählten Aufgabe: . öffnet ihr Menü, F2 benennt sie um, Alt+↑ / Alt+↓ verschieben sie"
+  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Zur Abschnittsüberschrift der ausgewählten Aufgabe: . öffnet ihr Menü, F2 benennt sie um, Alt+↑ / Alt+↓ verschieben sie",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Kompakt rückt Zeilen und Seitenleiste enger; Großzügig zeigt jede Aufgabe als größere Karte.",
+  "Roomy": "Großzügig"
 }

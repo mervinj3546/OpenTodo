@@ -9039,5 +9039,7 @@
   "Turn into a project": "Projeye dönüştür",
   "Its subtasks become the project’s tasks": "Alt görevleri projenin görevleri olur",
   "Turned into a project": "Projeye dönüştürüldü",
-  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Seçili görevin bölüm başlığına çık: . menüsünü açar, F2 yeniden adlandırır, Alt+↑ / Alt+↓ taşır"
+  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Seçili görevin bölüm başlığına çık: . menüsünü açar, F2 yeniden adlandırır, Alt+↑ / Alt+↓ taşır",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Kompakt satırları ve kenar çubuğunu sıkılaştırır; Ferah her görevi daha büyük bir kart yapar.",
+  "Roomy": "Ferah"
 }

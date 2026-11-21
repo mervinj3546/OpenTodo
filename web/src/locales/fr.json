@@ -9039,5 +9039,7 @@
   "Turn into a project": "Transformer en projet",
   "Its subtasks become the project’s tasks": "Ses sous-tâches deviennent les tâches du projet",
   "Turned into a project": "Transformée en projet",
-  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Remonter à l’en-tête de section de la tâche sélectionnée : . ouvre son menu, F2 la renomme, Alt+↑ / Alt+↓ la déplacent"
+  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Remonter à l’en-tête de section de la tâche sélectionnée : . ouvre son menu, F2 la renomme, Alt+↑ / Alt+↓ la déplacent",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Compact resserre lignes et barre latérale ; Aéré affiche chaque tâche en carte plus grande.",
+  "Roomy": "Aéré"
 }

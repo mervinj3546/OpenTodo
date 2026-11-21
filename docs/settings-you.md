@@ -40,7 +40,7 @@ Sample tasks preview your choices. Settings follow your account offline too, exc
 - **Mode** follows your device by default (**System**). Choose **Light** or **Dark** to fix it.
 - **Theme** sets [colours](themes.md) separately for light and dark.
 - **Accent**: the colour of buttons, links and selected items: **Emerald** (the default) to **Graphite**, or [**Custom**](custom-accent.md). On a phone the tiles are one scrollable row.
-- **Density**: **Comfortable** (the default) or **Compact**, which makes task rows, group headers and the sidebar tighter. On a touch screen every target stays full size in both.
+- **Density**: **Compact**, **Comfortable** (the default) or **Roomy**. Compact tightens rows, headers and the sidebar; Roomy draws each task as a larger card. On a touch screen every target stays full size in all three.
 - **Task rows and priority circles**: [row appearance](row-layouts.md).
 - **Text size**: on this device only.
 - **Swipe left** and **Swipe right** take up to three actions: swipe partway to choose, fully for the first. **Delete** needs a tap.

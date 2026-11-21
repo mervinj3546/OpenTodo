@@ -9039,5 +9039,7 @@
   "Turn into a project": "转为项目",
   "Its subtasks become the project’s tasks": "其子任务成为项目的任务",
   "Turned into a project": "已转为项目",
-  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "跳到所选任务的分区标题：. 打开菜单，F2 重命名，Alt+↑ / Alt+↓ 移动"
+  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "跳到所选任务的分区标题：. 打开菜单，F2 重命名，Alt+↑ / Alt+↓ 移动",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "紧凑模式会收紧行与侧边栏；宽松模式将每个任务显示为更大的卡片。",
+  "Roomy": "宽松"
 }

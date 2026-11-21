@@ -9039,5 +9039,7 @@
   "Turn into a project": "Превратить в проект",
   "Its subtasks become the project’s tasks": "Её подзадачи станут задачами проекта",
   "Turned into a project": "Превращено в проект",
-  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Перейти к заголовку раздела выбранной задачи: . открывает его меню, F2 переименовывает, Alt+↑ / Alt+↓ перемещают"
+  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Перейти к заголовку раздела выбранной задачи: . открывает его меню, F2 переименовывает, Alt+↑ / Alt+↓ перемещают",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Компактный вид уплотняет строки и боковую панель; просторный показывает задачи крупными карточками.",
+  "Roomy": "Просторный"
 }
