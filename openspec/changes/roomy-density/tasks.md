@@ -9,6 +9,10 @@
 - [ ] 2.1 Roomy card, sizes and the phone row in `index.css` (verify: density.test.tsx stylesheet assertions; `Screens/Phone/Shopping list, roomy` in the workbench, both themes)
 - [ ] 2.2 Contrast and tone lints still pass (verify: `npx vitest run src/ui/tokens`)
 
+## 2b. Large title
+
+- [ ] 2b.2 A top-level project in a roomy sidebar is larger, heavier and in the default tone (verify: density.test.tsx; the drawer of `Screens/Phone/Shopping list, roomy`)
+
 ## 3. Docs and release
 
 - [ ] 3.1 Settings copy, the Appearance docs and the translations name Roomy (verify: `make i18n-check`, `make docs-check`)
