@@ -45,3 +45,7 @@ About 1.2 KB of CSS before compression; no dependency; no runtime memory change.
 ## Interface budget
 
 No chrome is added: the rows get taller, not more numerous. The phone list shows about nine rows instead of eleven on a 390 × 844 screen. Properties, sidebar destinations, scroll regions and shortcuts are unchanged.
+
+### D7. Roomy on the phone screens
+
+From 1.11 a phone list is drawn by `PhoneRow`, not `.row-pad`, and the rows of one list share one card with hairlines (phone-lists D2). Under Roomy the stylesheet splits that card: each `[data-phone-row]` gets the phone card radius and a 4 px gap, the hairline goes, and the title is at least 17 px. `PhoneRow` already has the 56 px row and 24 px check and no grip, so D2 and D4 hold there without more rules. The row clips its own swipe layers, since the list no longer does.
