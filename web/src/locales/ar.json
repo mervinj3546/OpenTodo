@@ -1122,7 +1122,7 @@
   "Community": "المجتمع",
   "Community translation, some text in English": "ترجمة مجتمعية، بعض النصوص بالإنجليزية",
   "Compact": "مضغوط",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "الوضع المضغوط يقلّص الصفوف والترويسات والشريط الجانبي؛ وتبقى أهداف اللمس بحجمها الكامل.",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "يضغط «مضغوط» الصفوف والشريط الجانبي؛ ويعرض «فسيح» كل مهمة كبطاقة أكبر.",
   "Compare the samples in daylight and in the evening before ordering.": "قارن العيّنات في ضوء النهار وفي المساء قبل الطلب.",
   "Comparison": "مقارنة",
   "Compatible endpoint": "نقطة نهاية متوافقة",
@@ -7933,5 +7933,6 @@
   "Checked in": "تم التسجيل",
   "By weekday": "حسب يوم الأسبوع",
   "Up next": "التالي",
-  "Next seven days": "الأيام السبعة القادمة"
+  "Next seven days": "الأيام السبعة القادمة",
+  "Roomy": "فسيح"
 }
