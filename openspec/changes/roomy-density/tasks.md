@@ -7,6 +7,7 @@
 ## 2. Presentation
 
 - [ ] 2.1 Roomy card, sizes and the phone row in `index.css` (verify: density.test.tsx stylesheet assertions; `Screens/Phone/Shopping list, roomy` in the workbench, both themes)
+- [ ] 2.3 On the phone screens each roomy `PhoneRow` is its own card with a larger title (verify: density.test.tsx "the phone screens draw each roomy row")
 - [ ] 2.2 Contrast and tone lints still pass (verify: `npx vitest run src/ui/tokens`)
 
 ## 2b. Large title
