@@ -2999,6 +2999,7 @@
   "Neither": "Żadne",
   "Neither the server nor the app keeps the audio or the text. Only the task you save with Enter is stored and synced.": "Ani serwer, ani aplikacja nie przechowują dźwięku ani tekstu. Zapisywane i synchronizowane jest tylko zadanie, które zapiszesz klawiszem Enter.",
   "Nest subtasks": "Zagnieżdżaj podzadania",
+  "Allow tasks to be children of other tasks": "Zezwalaj, by zadania były podrzędne wobec innych zadań",
   "Never": "Nigdy",
   "Never reviewed": "Nigdy nie przeglądano",
   "Never with end-to-end encryption: messages only say what happened.": "Nigdy przy szyfrowaniu end-to-end: wiadomości mówią tylko, co się stało.",

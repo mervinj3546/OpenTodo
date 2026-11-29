@@ -3001,6 +3001,7 @@
   "Neither": "Hiçbiri",
   "Neither the server nor the app keeps the audio or the text. Only the task you save with Enter is stored and synced.": "Ne sunucu ne de uygulama sesi veya metni saklar. Yalnızca Enter ile kaydettiğiniz görev saklanır ve eşitlenir.",
   "Nest subtasks": "Alt görevleri iç içe yerleştir",
+  "Allow tasks to be children of other tasks": "Görevlerin başka görevlerin alt görevi olmasına izin ver",
   "Never": "Hiçbir zaman",
   "Never reviewed": "Hiç gözden geçirilmedi",
   "Never with end-to-end encryption: messages only say what happened.": "Uçtan uca şifrelemede asla: iletiler yalnızca ne olduğunu söyler.",

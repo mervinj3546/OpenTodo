@@ -20,6 +20,8 @@ import { useReviewRow, useUserPrefsRow } from '../../lib/localData'
 import { storedFocus } from '../../lib/review'
 import { bentoList, readBento, readBentoOrder, readFocusStyle } from '../../lib/bento'
 import { othersTasksShown, upcomingStartsWithToday } from '../../lib/userPrefs'
+import { allowsDragNest, setDragNest } from '../../lib/dragNest'
+import { act } from '../actionError'
 import { dayPartsOn } from '../../lib/dayParts'
 import { assignedToSomeoneElse } from '../../lib/dayLists'
 import { useClosedList, useWaitingNow } from './useClosedList'
@@ -261,7 +263,10 @@ export function useListModel(route: ListRoute, userId?: string) {
   // Completed tasks differs from the mode's default (today-show-completed D2).
   const todayOrder = route.view === 'today' || route.view === 'upcoming' ? accountPrefs?.today_manual_order : undefined
   const todayChanged = route.view === 'today' && (!!todayOrder?.length || doneTodayChanged(accountPrefs))
-  const listDisplay = useListDisplay(display, displayScope, builtin || route.view === 'label' || layout.viewMode === 'list', sortFields, account, todayChanged)
+  // Allow tasks to be children of other tasks (roomy-polish D9): one account switch, offered where lists nest.
+  const dragNest = allowsDragNest(accountPrefs)
+  const nesting = useMemo(() => (route.view === 'project' || route.view === 'inbox') && !layout.board ? { allowed: dragNest, onChange: (on: boolean) => act(setDragNest(on)) } : undefined, [route.view, layout.board, dragNest])
+  const listDisplay = useListDisplay(display, displayScope, builtin || route.view === 'label' || layout.viewMode === 'list', sortFields, account, todayChanged, nesting)
   const savedOrder = route.view === 'label' ? labelRow?.manual_order : todayOrder
   const manualOrder = useMemo(() => route.view === 'label' || savedOrder ? orderRank(savedOrder) : undefined, [route.view, savedOrder])
   // The urgency order (urgency-sort D4): scores follow every write and sync, worked out only while it is chosen.
@@ -354,7 +359,7 @@ export function useListModel(route: ListRoute, userId?: string) {
     projectEditable: !!projectId && canEditTasks(roleOf(projectId, memberMap)),
     allTasks, taskMap, progress, blocked, flow, habits, ...filter, logbook, logbookLimit, setLogbookLimit, completedDisplay, completedQuery, setCompletedQuery,
     collapsed, toggleCollapsed, ...layout, tree, columns, groups: projectedGroups, rows, ownRows, siblingPos, timeColumn, slotsOff, doneBySection,
-    showCompleted, completedTasks, completedOpen, display, displayScope, listDisplay, urgency, nested, dayParts, closed, upcomingToday, upcomingThrough,
+    showCompleted, completedTasks, completedOpen, display, displayScope, listDisplay, dragNest, urgency, nested, dayParts, closed, upcomingToday, upcomingThrough,
     queryFilter: queryKey ? queryFilter : null,
     /** Habits is on and this is Today (habits-home D3): the strip lists its habits. */
     todayHabits,

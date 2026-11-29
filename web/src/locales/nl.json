@@ -7253,6 +7253,7 @@
   "Moved “{title}” to {date}.": "“{title}” verplaatst naar {date}.",
   "Moves to {date}": "Gaat naar {date}",
   "Nest subtasks": "Subtaken inspringen",
+  "Allow tasks to be children of other tasks": "Taken mogen onder andere taken vallen",
   "New note \"{title}\"": "Nieuwe notitie “{title}”",
   "New notes": "Nieuwe notities",
   "New notes for this version": "Nieuwe notities bij deze versie",

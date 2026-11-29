@@ -2997,6 +2997,7 @@
   "Neither": "Ни то, ни другое",
   "Neither the server nor the app keeps the audio or the text. Only the task you save with Enter is stored and synced.": "Ни сервер, ни приложение не хранят ни звук, ни текст. Сохраняется и синхронизируется только задача, которую вы сохраните клавишей Enter.",
   "Nest subtasks": "Вкладывать подзадачи",
+  "Allow tasks to be children of other tasks": "Разрешить задачам становиться дочерними для других задач",
   "Never": "Никогда",
   "Never reviewed": "Обзоров ещё не было",
   "Never with end-to-end encryption: messages only say what happened.": "Никогда при сквозном шифровании: сообщения сообщают только о том, что произошло.",

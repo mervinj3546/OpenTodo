@@ -12,7 +12,7 @@ import { act } from '../actionError'
 import { DisplayPanel, DisplayPopover } from '../views/DisplayPanel'
 import { useDisplayKeys } from '../views/useDisplayKeys'
 
-export function useListDisplay(display: ListDisplay | undefined, scope: DisplayScope | null, shown: boolean, sortFields: readonly FieldDef[], account: RowLayout, todayChanged = false): { control: ReactNode; panel: (lead: ReactNode, trigger?: ReactNode) => ReactNode; onReorder: () => void } {
+export function useListDisplay(display: ListDisplay | undefined, scope: DisplayScope | null, shown: boolean, sortFields: readonly FieldDef[], account: RowLayout, todayChanged = false, nesting?: { allowed: boolean; onChange: (on: boolean) => void }): { control: ReactNode; panel: (lead: ReactNode, trigger?: ReactNode) => ReactNode; onReorder: () => void } {
   const kind = scope ? DISPLAY_KINDS[scope.kind] : null
   const sorts = scope && display ? listSortOptions(scope.kind) : []
   const otherOrder = !!display && sorts.includes('position') && !(display.sortBy === 'position' && display.sortDir === 'asc')
@@ -25,7 +25,7 @@ export function useListDisplay(display: ListDisplay | undefined, scope: DisplayS
   // A project's layout (and the timeline's scale, the columns) opens the panel: every layout has the button (header-diet).
   const panel = (lead?: ReactNode, trigger?: ReactNode) => on ? (
     <DisplayPanel<ListDisplay> lead={lead} trigger={trigger} value={display} onChange={(patch) => act(setListDisplay(scope, patch))}
-      groupOptions={kind.groups} sortOptions={sorts} sortFields={fields}
+      groupOptions={kind.groups} sortOptions={sorts} sortFields={fields} nesting={nesting}
       onReset={isBuiltinScope(scope) && (todayChanged || !isDefaultDisplay(scope.kind, display, account)) ? () => act(resetListDisplay(scope)) : undefined} />
   ) : lead ? <DisplayPopover lead={lead} trigger={trigger} /> : null
   const control = panel()

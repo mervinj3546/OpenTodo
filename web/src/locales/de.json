@@ -7245,6 +7245,7 @@
   "Email project members: {subject}": "Projektmitgliedern mailen: {subject}",
   "Time of day": "Tageszeit",
   "Nest subtasks": "Unteraufgaben einrücken",
+  "Allow tasks to be children of other tasks": "Aufgaben dürfen Unteraufgaben anderer Aufgaben werden",
   "Group by time of day (on Today)": "Nach Tageszeit gruppieren (in Heute)",
   "Link to": "Verknüpfen mit",
   "Link to…": "Verknüpfen mit…",

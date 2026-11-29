@@ -45,3 +45,22 @@ On the phone screens, in every density, once a task row's long press has been he
 #### Scenario: Reduced motion
 - **WHEN** reduced motion is requested and the user holds a row until it is ready to drag
 - **THEN** the grip mark and the shadow show and the row does not grow
+
+### Requirement: Dragging can be kept from nesting tasks
+Each user SHALL have an account preference, **Allow tasks to be children of other tasks**, on by default, offered as a switch in the display panel of every list that can nest tasks (a project's list and the Inbox), on the phone and on a computer alike. It SHALL be stored and synced like the other appearance preferences: editable offline, applied at once on the editing device, and converging on the user's other devices by last-writer-wins. A client that does not know it SHALL leave it unchanged. While it is off, dropping a dragged task SHALL never make it a subtask of a task it was not already under: a drop over a row SHALL place the task before or after that row and never inside it, moving the pointer sideways SHALL NOT change the level of the drop line, and a drop that would land under a different parent SHALL land at the top level of the list beside that parent instead. A subtask dragged among its own siblings SHALL keep its parent. The switch SHALL NOT affect making a subtask on purpose (indenting with the keyboard, the row menu, or adding a subtask in the task's page), nor existing subtasks.
+
+#### Scenario: Reordering a grocery list with nesting off
+- **WHEN** the user has turned the switch off and drags "Oranges" onto the middle of "Onions"
+- **THEN** "Oranges" lands just before or after "Onions" at the top level, and neither task becomes a subtask
+
+#### Scenario: One switch on every device
+- **WHEN** the user turns the switch off in the Costco list's display panel on their phone while offline
+- **THEN** dragging in every list on the phone stops nesting at once, and the user's laptop follows after sync
+
+#### Scenario: Default
+- **WHEN** a user who has never changed the switch drags a task onto the middle of another
+- **THEN** the task becomes its subtask, as before
+
+#### Scenario: Indenting on purpose
+- **WHEN** the switch is off and the user indents a task under the one above it with the keyboard
+- **THEN** the task becomes a subtask

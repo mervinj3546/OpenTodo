@@ -3050,6 +3050,7 @@
   "Neither": "لا هذا ولا ذاك",
   "Neither the server nor the app keeps the audio or the text. Only the task you save with Enter is stored and synced.": "لا يحتفظ الخادم ولا التطبيق بالصوت أو النص. لا تُخزّن وتُزامن إلا المهمة التي تحفظها بـ Enter.",
   "Nest subtasks": "تداخل المهام الفرعية",
+  "Allow tasks to be children of other tasks": "السماح بأن تكون المهام فرعية لمهام أخرى",
   "Never": "أبدًا",
   "Never reviewed": "لم تُراجع قط",
   "Never with end-to-end encryption: messages only say what happened.": "أبدًا مع التشفير التام بين الطرفين: تقول الرسائل ما حدث فقط.",

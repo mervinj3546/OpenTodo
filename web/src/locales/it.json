@@ -7245,6 +7245,7 @@
   "Email project members: {subject}": "Invia un’email ai membri del progetto: {subject}",
   "Time of day": "Momento della giornata",
   "Nest subtasks": "Annida le sottoattività",
+  "Allow tasks to be children of other tasks": "Consenti alle attività di diventare figlie di altre attività",
   "Group by time of day (on Today)": "Raggruppa per momento della giornata (in Oggi)",
   "Link to": "Collega a",
   "Link to…": "Collega a…",

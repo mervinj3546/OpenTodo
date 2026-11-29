@@ -998,6 +998,8 @@ export interface UserPrefs extends UserPrefsFields {
   density: string
   /** Row detail (calm-rows): calm (default) or detailed; unknown values read as calm. */
   row_detail: string
+  /** Dragging may nest a task under another (roomy-polish D9): '' on, 'off' off. */
+  drag_nest?: string
   /** Favourites (sidebar-favourites D1): ordered, comma-separated `kind:id` entries; unknown kinds and missing items are ignored. */
   favourites: string
   /** The first-run card (ux-overhaul, first-run): "done" once finished or skipped on any device. */
