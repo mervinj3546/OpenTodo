@@ -1,6 +1,6 @@
 # Upgrading the custom build
 
-Moving `custom` onto a newer OpenTodo, rebuilding, deploying. Setup and everyday changes: [DEPLOY.md](DEPLOY.md).
+Moving `custom` onto a newer OpenTodo, rebuilding, deploying. Setup and everyday changes: [DEPLOY.md](DEPLOY.md). **What must survive the upgrade, and how to check it: [FEATURES.md](FEATURES.md).**
 
 ## Before you start
 
@@ -35,7 +35,7 @@ git rebase v1.7.0                            # or: git rebase origin/main
 
 `git rebase --abort` returns to where you started.
 
-Then check, build and deploy:
+Then walk through [FEATURES.md](FEATURES.md): a clean rebase can still leave a customization with nothing to style (1.11's new phone rows did this to Roomy). Then check, build and deploy:
 
 ```sh
 cd web && npm ci && npx vitest run && cd ..   # all pass, or fix before going on

@@ -1,0 +1,51 @@
+# What our build adds
+
+The checklist for a rebuild: everything `custom` changes on top of upstream, where it lives, and what to check that it still works after moving to a newer OpenTodo. [UPGRADE.md](UPGRADE.md) covers the steps; this file covers what has to come through them.
+
+Update this file whenever a customization is added, changed, dropped or merged upstream.
+
+## UI customizations
+
+### Roomy density (OpenSpec change `roomy-density`)
+
+Settings → Appearance → Density offers **Compact · Comfortable · Roomy**. Roomy is a To Do–style card look, mostly for the iPhone. It is stored in the existing `density` pref as the additive value `roomy`. An official image reads it as Comfortable.
+
+| Piece | What it does | Where |
+| --- | --- | --- |
+| The setting | The third value, in control order compact, comfortable, roomy | `web/src/lib/appearance.ts` (`DENSITIES`), `web/src/app/AppearanceSection.tsx` (`DENSITY_LABEL`), `web/src/lib/settingsCopy.ts` (description), `internal/sync/ops.go` + `web/src/generated/opSchema.ts` (comment only) |
+| Wording | "Roomy" and the description "Compact tightens rows and the sidebar; Roomy draws each task as a larger card." in every locale. Japanese uses 広め, since ゆったり is already Comfortable | `web/src/locales/*.json`, `messages.json` |
+| Desktop / tablet rows (D1, D2, D4) | Each `.row-pad` task row is a card: raised tone, surface radius, 4 px gap, 48 px tall, title +2 px, 24 px check. On touch the grip is hidden. A list with no subtasks drops the fold arrow's empty slot | `web/src/index.css`, the blocks commented `roomy-density` (search `data-density="roomy"`) |
+| **Phone rows (D7)** | 1.11's phone screens draw rows with `PhoneRow` (`[data-phone-row]`), not `.row-pad`, and a list's rows share one card with hairlines. Under Roomy each phone row is its own card (`--radius-phone-card`, 4 px gap, no hairline, title at least 17 px) | `web/src/index.css`, the block "Roomy on the phone screens" after the other Roomy rules |
+| Sidebar (D6) | A top-level project reads as a heading (title +2 px, weight 600, default text tone). Sub-projects are at least 16 px | `web/src/index.css`, `li[role="treeitem"][aria-level=…]` rules |
+| Tests | Stylesheet and behaviour assertions | `web/src/app/density.test.tsx` |
+| Workbench | `Screens/Phone/Shopping list, roomy` | `web/src/app/phone.stories.tsx` |
+
+Dropped: **D5, a large project title on a phone.** From 1.11 upstream's phone screens show it in every density.
+
+**Fragile after an upgrade:** Roomy is pure CSS keyed on upstream's markup (`.row-pad`, `[data-row-title]`, `[data-check-mark]`, `[data-row-open]`, `[data-row-grip]`, `[data-leading-slot]`, `[data-phone-row]`, `[data-phone-rows]`, `[data-sidebar-item]`). A rebase can merge cleanly while the look silently stops applying, which is what happened at 1.11. After each upgrade:
+
+```sh
+grep -rn 'row-pad\|data-phone-row' web/src --include=*.tsx | grep -v test   # the selectors still exist on the rows the phone shows
+grep -n 'roomy' web/src/index.css                                         # our rules come AFTER upstream's rules for the same elements
+```
+
+Then look at a list on the phone with Roomy on: separate rounded cards with gaps, no hairlines.
+
+### Photo viewer in the phone apps (OpenSpec change `attachment-viewer`)
+
+In the iOS/Android shell, an image attachment opens in the app's own full-screen viewer instead of downloading (on iOS that ended on "Frame load interrupted"). Save goes through the share sheet (`navigator.share`, offering Save Image). In a shell an image's Download and its thumbnail open the viewer. Other files, links and browsers behave as upstream.
+
+Files: `web/src/app/task-detail/ImageViewer.tsx`, `AttachmentsRow.tsx`, `web/src/lib/attachmentOpen.ts`, with tests `attachmentsRow.test.tsx` and `attachmentOpen.test.ts`. Upstream's #1823 (Quick Look) and #1824 cover nearby ground. Ours stays ahead of the Quick Look path. If upstream's version ever covers images in the shell, drop ours. The upstream PR was never opened.
+
+### Themes (not in git)
+
+Clear Sky Light / Dark are server themes in `local/themes/`, pushed with `local/themes/push.sh`. They live in the database, so a rebuild doesn't touch them.
+
+## Fork plumbing
+
+- `fork/build.sh`: builds `opentodo:<version>-custom.<our commit>` from a clean tree.
+- `fork/DEPLOY.md`, `fork/UPGRADE.md`, this file.
+
+## Merged upstream (no longer carried)
+
+- quiet-unread (#1827), reusable-no-progress (#1840), reusable-completed (#1846), dash-ranges (#1843). All in 1.8–1.11.
