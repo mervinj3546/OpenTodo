@@ -43,6 +43,7 @@ Clear Sky Light / Dark are server themes in `local/themes/`, pushed with `local/
 
 ## Fork plumbing
 
+- Weekly auto-upgrade: `~/bin/opentodo-upgrade` (not in git) runs Fridays 8 PM PT from cron and follows `fork/auto-upgrade.md`. It deploys if clean, otherwise builds and emails for approval (`opentodo-upgrade approve`).
 - `fork/build.sh`: builds `opentodo:<version>-custom.<our commit>` from a clean tree.
 - `fork/DEPLOY.md`, `fork/UPGRADE.md`, this file.
 
