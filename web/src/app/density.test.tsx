@@ -69,7 +69,7 @@ describe('preference', () => {
     expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-rows\] \{ overflow: visible; border-radius: 0; \}/)
     expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \{ overflow: clip; border-radius: var\(--radius-phone-card\); margin-block-end: 0\.25rem; \}/)
     expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \+ \[data-phone-row\]::before \{ display: none; \}/)
-    expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \[data-row-title\] \{ font-size: max\(1\.0625rem, calc\(var\(--ot-text-prose\) \+ 0\.125rem\)\); \}/)
+    expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \[data-row-title\] \{ font-size: max\(1\.0625rem, calc\(var\(--ot-text-list\) \+ 0\.125rem\)\); \}/)
     // After the phone list's own card and hairline rules, so Roomy wins at equal weight.
     expect(css.indexOf(':root[data-density="roomy"] [data-phone-rows]')).toBeGreaterThan(css.indexOf('[data-phone-rows] [data-phone-row] { border-radius: 0; }'))
   })
