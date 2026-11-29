@@ -1810,6 +1810,13 @@ html[dir='rtl'][data-phone-nav]::view-transition-old(root), html[dir='rtl'][data
 :root[data-density="roomy"] li[role="treeitem"][aria-level="1"] [data-sidebar-item]:not([aria-current]) { color: var(--ot-text); }
 :root[data-density="roomy"] li[role="treeitem"]:not([aria-level="1"]) [data-sidebar-item] { font-size: max(1rem, var(--ot-text-list)); }
 :root[data-density="roomy"] :is(ul, ol, [role="tree"]):not(:has([data-leading-slot] > button)) .row-pad > [data-leading-slot] { display: none; }
+/* Roomy on the phone screens (roomy-density D7): instead of one card of rows with hairlines,
+   each phone row is its own card with the phone card radius and a 4 px gap, and its title
+   is at least 17 px. The row clips its swipe layers to its own corners. */
+:root[data-density="roomy"] [data-phone-rows] { overflow: visible; border-radius: 0; }
+:root[data-density="roomy"] [data-phone-row] { overflow: clip; border-radius: var(--radius-phone-card); margin-block-end: 0.25rem; }
+:root[data-density="roomy"] [data-phone-row] + [data-phone-row]::before { display: none; }
+:root[data-density="roomy"] [data-phone-row] [data-row-title] { font-size: max(1.0625rem, calc(var(--ot-text-prose) + 0.125rem)); }
 
 /* Full task titles (OpenSpec change full-task-titles, design D2): with the setting on,
    <html> carries data-titles="full" and every row, card and Today title shows in full,
