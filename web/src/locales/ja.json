@@ -1006,7 +1006,6 @@
   "Community": "コミュニティ",
   "Community translation, some text in English": "コミュニティ翻訳。一部は英語で表示されます",
   "Compact": "コンパクト",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "コンパクトにすると行、ヘッダー、サイドバーが詰まります。タッチ領域の大きさは変わりません。",
   "Compare the samples in daylight and in the evening before ordering.": "注文する前に、日中と夕方にサンプルを比べる。",
   "Comparison": "比較",
   "Compatible endpoint": "互換エンドポイント",
@@ -7857,5 +7856,7 @@
   "Find a snippet…": "定型文を検索…",
   "Lines to reuse in billing texts, one per line.": "請求テキストで再利用する行。1 行に 1 つ。",
   "Mark tasks billable and write the text for the invoice.": "タスクを請求対象にし、請求書のテキストを書きます。",
-  "No snippet matches.": "一致する定型文はありません。"
+  "No snippet matches.": "一致する定型文はありません。",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "「コンパクト」は行とサイドバーを詰め、「広め」は各タスクを大きなカードで表示します。",
+  "Roomy": "広め"
 }
