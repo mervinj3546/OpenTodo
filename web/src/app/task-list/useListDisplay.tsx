@@ -13,7 +13,7 @@ import { DisplayPanel, DisplayPopover } from '../views/DisplayPanel'
 import { DESKTOP_HEADER_QUERY, useMediaQuery } from '../../ui'
 import { useDisplayKeys } from '../views/useDisplayKeys'
 
-export function useListDisplay(display: ListDisplay | undefined, scope: DisplayScope | null, shown: boolean, sortFields: readonly FieldDef[], account: RowLayout, todayChanged = false): { control: ReactNode; panel: (lead: ReactNode, trigger?: ReactNode) => ReactNode; onReorder: () => void; tilesShown: boolean } {
+export function useListDisplay(display: ListDisplay | undefined, scope: DisplayScope | null, shown: boolean, sortFields: readonly FieldDef[], account: RowLayout, todayChanged = false, nesting?: { allowed: boolean; onChange: (on: boolean) => void }): { control: ReactNode; panel: (lead: ReactNode, trigger?: ReactNode) => ReactNode; onReorder: () => void; tilesShown: boolean } {
   // Today's tiles (phone-today-tiles-option D1): shown unless this device hides them; Cards is offered on a phone's Today only.
   const tiles = useTodayTiles(!useMediaQuery(DESKTOP_HEADER_QUERY) && scope?.kind === 'today')
   const kind = scope ? DISPLAY_KINDS[scope.kind] : null
@@ -28,7 +28,7 @@ export function useListDisplay(display: ListDisplay | undefined, scope: DisplayS
   // A project's layout (and the timeline's scale, the columns) opens the panel: every layout has the button (header-diet).
   const panel = (lead?: ReactNode, trigger?: ReactNode) => on ? (
     <DisplayPanel<ListDisplay> lead={lead} trigger={trigger} value={display} onChange={(patch) => act(setListDisplay(scope, patch))}
-      groupOptions={kind.groups} sortOptions={sorts} sortFields={fields} tiles={tiles.option}
+      groupOptions={kind.groups} sortOptions={sorts} sortFields={fields} tiles={tiles.option} nesting={nesting}
       onReset={isBuiltinScope(scope) && (todayChanged || !isDefaultDisplay(scope.kind, display, account)) ? () => act(resetListDisplay(scope)) : undefined} />
   ) : lead ? <DisplayPopover lead={lead} trigger={trigger} /> : null
   const control = panel()

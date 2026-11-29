@@ -74,6 +74,8 @@ export interface DisplayPanelProps<V extends PanelValue = ViewDisplay> {
   colorBy?: { mode: ColorByMode; onChange: (mode: ColorByMode) => void }
   /** Today's tiles on a phone (phone-today-tiles-option D1): a device choice, not part of the list's options. */
   tiles?: { shown: boolean; onChange: (on: boolean) => void }
+  /** Allow tasks to be children of other tasks (roomy-polish D9): the account's drag-nesting switch, on lists that nest. */
+  nesting?: { allowed: boolean; onChange: (on: boolean) => void }
   /** Puts every option back (builtin-view-options D7); given only while an option differs from the default. */
   onReset?: () => void
 }

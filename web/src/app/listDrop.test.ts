@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dragFeedback, dropIndent, dropTarget, dropZone, sameDrop } from './listDrop'
+import { dragFeedback, dropIndent, dropTarget, dropZone, flatDrop, sameDrop } from './listDrop'
 import { MAX_INDENT, rowIndent } from './TaskRow'
 import { gapDepths, gapTarget, pointedDepth } from './task-list/dropDepth'
 
@@ -19,6 +19,18 @@ describe('drop placement (manual-ordering)', () => {
     expect(dropTarget(row, 'inside')).toEqual({ parent_id: 'x', at: 'bottom' })
     // Below an expanded parent the item becomes its first child.
     expect(dropTarget({ ...row, expanded: true }, 'after')).toEqual({ parent_id: 'x', at: 'top' })
+  })
+
+  it('without nesting, a drop under another parent lands beside its top-level ancestor (roomy-polish D9)', () => {
+    const parents: Record<string, string | null> = { onions: null, child: 'onions', grand: 'child', sib: 'p', p: null }
+    const parentOf = (id: string) => parents[id]
+    // Onto the middle of Onions: beside Onions at the top level, not inside it.
+    expect(flatDrop({ parent_id: 'onions', at: 'bottom' }, null, 'onions', 'after', parentOf)).toEqual({ parent_id: null, at: { after: 'onions' } })
+    // Among another task's subtasks: beside the top-level ancestor.
+    expect(flatDrop({ parent_id: 'child', at: { before: 'grand' } }, null, 'grand', 'before', parentOf)).toEqual({ parent_id: null, at: { before: 'onions' } })
+    // A top-level drop and a subtask among its own siblings are kept.
+    expect(flatDrop({ parent_id: null, at: { after: 'p' } }, null, 'p', 'after', parentOf)).toEqual({ parent_id: null, at: { after: 'p' } })
+    expect(flatDrop({ parent_id: 'p', at: { before: 'sib' } }, 'p', 'sib', 'before', parentOf)).toEqual({ parent_id: 'p', at: { before: 'sib' } })
   })
 
   it('compares indicators', () => {
