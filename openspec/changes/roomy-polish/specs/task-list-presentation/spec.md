@@ -30,3 +30,18 @@ A task the user adds on this device from a capture surface (quick add, the phone
 #### Scenario: Completing an arriving task
 - **WHEN** the user taps the check of a task 100 ms into its arrival
 - **THEN** the arrival stops and the completion sequence plays
+
+### Requirement: Ready-to-drag mark on a phone
+On the phone screens, in every density, once a task row's long press has been held long enough to drag it, the row SHALL show that it is ready: its completion circle SHALL be replaced by a grip mark in the accent colour, and the row SHALL lift clearly above the list, larger than the rise towards the dragged look that precedes it, with a pronounced shadow. The grip mark SHALL stay while the row is being dragged and SHALL turn back into the circle when the press ends without a drag, when the drag ends or when the drag is cancelled. Under reduced motion the row SHALL NOT change size; the grip mark and the shadow SHALL still show. The mark is presentation only: the completion circle's action, its accessible name and the task's data are unchanged.
+
+#### Scenario: Holding a grocery item
+- **WHEN** the user holds "Oranges" in the Costco list on their phone
+- **THEN** after the hold time the circle becomes a grip mark in the accent colour and the card lifts with a shadow, before the finger moves
+
+#### Scenario: Letting go without moving
+- **WHEN** the user holds a row until it shows the grip mark and lifts the finger without moving
+- **THEN** the row settles back and shows its completion circle again, and the task is not completed
+
+#### Scenario: Reduced motion
+- **WHEN** reduced motion is requested and the user holds a row until it is ready to drag
+- **THEN** the grip mark and the shadow show and the row does not grow
