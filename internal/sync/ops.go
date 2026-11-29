@@ -706,6 +706,9 @@ var Schema = map[string]map[string]Field{
 		// Row detail (OpenSpec change calm-rows, design D1): "calm" or
 		// "detailed"; an unknown or empty value reads as calm.
 		"row_detail": {Kind: kString, Default: `""`},
+		// Dragging may nest a task under another (roomy-polish D9): "" on, "off" off.
+		// An unknown value reads as on and is kept.
+		"drag_nest": {Kind: kString, Default: `""`},
 		// Favourites (OpenSpec change sidebar-favourites, design D1): an ordered,
 		// comma-separated list of kind:id entries (project:<id>, label:<id>,
 		// view:<id>) shown in the sidebar's Favourites group. Ids only, never

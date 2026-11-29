@@ -11,7 +11,7 @@ import { act } from '../actionError'
 import { DisplayPanel } from '../views/DisplayPanel'
 import { useDisplayKeys } from '../views/useDisplayKeys'
 
-export function useListDisplay(display: ListDisplay | undefined, scope: DisplayScope | null, shown: boolean, sortFields: readonly FieldDef[], account: RowLayout, hasTodayOrder = false): { control: ReactNode; onReorder: () => void } {
+export function useListDisplay(display: ListDisplay | undefined, scope: DisplayScope | null, shown: boolean, sortFields: readonly FieldDef[], account: RowLayout, hasTodayOrder = false, nesting?: { allowed: boolean; onChange: (on: boolean) => void }): { control: ReactNode; onReorder: () => void } {
   const kind = scope ? DISPLAY_KINDS[scope.kind] : null
   const sorts = scope && display ? listSortOptions(scope.kind) : []
   const otherOrder = !!display && sorts.includes('position') && !(display.sortBy === 'position' && display.sortDir === 'asc')
@@ -23,7 +23,7 @@ export function useListDisplay(display: ListDisplay | undefined, scope: DisplayS
   useDisplayKeys(on ? { value: display, groupOptions: kind.groups, sortOptions: sorts, sortFields: fields, set: (patch) => setListDisplay(scope, patch) } : null)
   const control = on ? (
     <DisplayPanel<ListDisplay> value={display} onChange={(patch) => act(setListDisplay(scope, patch))}
-      groupOptions={kind.groups} sortOptions={sorts} sortFields={fields}
+      groupOptions={kind.groups} sortOptions={sorts} sortFields={fields} nesting={nesting}
       onReset={isBuiltinScope(scope) && (hasTodayOrder || !isDefaultDisplay(scope.kind, display, account)) ? () => act(resetListDisplay(scope)) : undefined} />
   ) : null
   return { control, onReorder }

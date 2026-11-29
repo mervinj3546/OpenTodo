@@ -283,6 +283,7 @@
       "day_start",
       "deadline_dates",
       "density",
+      "drag_nest",
       "energy",
       "favourites",
       "first_run",

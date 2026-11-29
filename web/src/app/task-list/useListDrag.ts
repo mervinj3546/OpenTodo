@@ -12,7 +12,8 @@ import type { Section, Task } from '../../lib/types'
 import { flattenTree, type Tree } from '../../lib/tree'
 import { act } from '../actionError'
 import { withListTransition } from '../motion'
-import { dropTarget, sameDrop, zoneUnder, type DropAt } from '../listDrop'
+import { dropTarget, flatDrop, sameDrop, zoneUnder, type DropAt } from '../listDrop'
+import type { Placement } from '../../lib/ordering'
 import { gapAround, gapDepths, gapRow, gapTarget, indentStep, pointedDepth } from './dropDepth'
 import { dropTasks } from '../taskDrop'
 import { showBulkToast, showUndoToast } from '../bulk/toastStore'
@@ -28,6 +29,8 @@ export type TodayListDrop = GroupDrop | DayDrop
 /** What a drag session reads at drop time; the latest render's values. */
 export interface DragSource {
   rows: ListRow[]
+  /** A drag may make a task a subtask of another (roomy-polish D9); absent: it may. */
+  nest?: boolean
   /** The list's groups: a drop between two rows of a tree list sees its neighbours in one group (drop-depth). */
   groups?: readonly ListGroup[]
   sectionOfRow: Map<string, string>
@@ -159,7 +162,7 @@ export function useListDrag({ manual, source, moveToSection, onDropped, onReorde
         // Over a sidebar target the list shows no drop line (the target shows its ring).
         const now = dragState.current
         if (now.today) {
-          const next = now.today.resolve(task, target, y, { start: startDepth, dx: inlineDelta(x - startX), step }, x)
+          const next = now.today.resolve(task, target, y, { start: startDepth, dx: dragState.current.nest === false ? 0 : inlineDelta(x - startX), step }, x)
           setDropGroup(next?.group ?? null)
           show(next?.indicator ?? null)
           return
@@ -182,8 +185,10 @@ export function useListDrag({ manual, source, moveToSection, onDropped, onReorde
           show({ id, zone: 'after' })
           return
         }
-        const zone = id && !own.has(id) ? zoneUnder('data-task-id', id, y, tree) : null
-        const gap = tree && id && zone ? gapAround(now.groups, own, id, zone) : null
+        // With nesting off (roomy-polish D9): halves only, and no level from sideways movement.
+        const nest = now.nest !== false
+        const zone = id && !own.has(id) ? zoneUnder('data-task-id', id, y, tree && nest) : null
+        const gap = tree && nest && id && zone ? gapAround(now.groups, own, id, zone) : null
         const depth = gap ? pointedDepth(startDepth, inlineDelta(x - startX), step, gapDepths(gap.above, gap.below)) : undefined
         show(id && zone ? { id, zone, ...(depth !== undefined ? { depth } : {}), ...(note ? { note } : {}) } : null)
         // A drop on a column lands last in it, so the placeholder follows its last card.
@@ -195,7 +200,7 @@ export function useListDrag({ manual, source, moveToSection, onDropped, onReorde
         const { rows: rs, groups, sectionOfRow: secs, board: b, ticked, reorder, readOnly, groupOf, across } = dragState.current
         const today = dragState.current.today
         // A line in one of Upcoming's days places the task there too (day-manual-order D2); without one the day takes the drop.
-        const line = today && target.startsWith('drop:day:') ? today.resolve(task, target, y, { start: startDepth, dx: inlineDelta(x - startX), step }, x) : null
+        const line = today && target.startsWith('drop:day:') ? today.resolve(task, target, y, { start: startDepth, dx: dragState.current.nest === false ? 0 : inlineDelta(x - startX), step }, x) : null
         if (today && line) {
           act(today.move(task.id, line.drop).then((id) => { if (id) onDropped(id) }))
           return
@@ -207,7 +212,7 @@ export function useListDrag({ manual, source, moveToSection, onDropped, onReorde
           return
         }
         if (today) {
-          const next = today.resolve(task, target, y, { start: startDepth, dx: inlineDelta(x - startX), step }, x)
+          const next = today.resolve(task, target, y, { start: startDepth, dx: dragState.current.nest === false ? 0 : inlineDelta(x - startX), step }, x)
           if (next) act(today.move(task.id, next.drop).then((id) => { if (id) onDropped(id) }))
           return
         }
@@ -229,8 +234,12 @@ export function useListDrag({ manual, source, moveToSection, onDropped, onReorde
           const gap = current.depth !== undefined ? gapAround(groups, own, r.task.id, current.zone) : null
           const byId = gap ? new Map(rs.map((x) => [x.task.id, gapRow(x)])) : null
           const placed = gap && current.depth !== undefined ? gapTarget(gap.above, gap.below, current.depth, (id) => byId?.get(id)) : null
-          const entry = gather.has(r.task.id) ? { parent_id: r.parent, at: { after: r.task.id } }
+          const computed = gather.has(r.task.id) ? { parent_id: r.parent, at: { after: r.task.id } as Placement }
             : placed ?? dropTarget({ id: r.task.id, parent: r.parent, expanded: !b && r.hasChildren && !r.collapsed }, current.zone)
+          // Nesting off (roomy-polish D9): never under a parent the task was not already under.
+          const entry = dragState.current.nest === false
+            ? flatDrop(computed, task.parent_id ?? null, r.task.id, current.zone, (id) => rs.find((x) => x.task.id === id)?.parent)
+            : computed
           // A top-level drop takes the section of the row it lands beside.
           const at = entry.at
           const beside = typeof at === 'object' ? ('before' in at ? at.before : at.after) : r.task.id

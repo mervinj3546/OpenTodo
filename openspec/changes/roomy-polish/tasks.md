@@ -23,6 +23,14 @@
 - [x] 5.1 `PhoneRow` draws a hidden `[data-hold-grip]` grip in the check button; `index.css` shows it in place of the circle under `[data-touch-hold]` / `[data-dragging]`, and lifts the armed row (scale 1.03, `--shadow-3`, accent ring; no scale under reduced or no motion) (D8) (verify: a `PhoneRow` test that the grip is present and the check keeps its label; density.test.tsx stylesheet assertions; the drag script on `Screens/Phone/Shopping list, roomy` shows the grip and the lift when armed, and the order still changes)
 - [x] 5.2 `fork/FEATURES.md` and the changelog fragment name the ready-to-drag mark (verify: `make repo-check`)
 
+## 6. Dragging can be kept from nesting (task-list-presentation "Dragging can be kept from nesting tasks")
+
+- [x] 6.1 `drag_nest` in `internal/sync/ops.go` `Schema` (user_prefs, string, default `""`), regenerated `web/src/generated/opSchema.ts` and the Go golden file, and `UserPrefs.drag_nest` in `lib/types.ts` (verify: `UPDATE_OP_SCHEMA=1 go test ./internal/sync -run TestGeneratedOpSchema`, then `go test ./internal/sync`, in the `golang:1.27.4-alpine` image)
+- [x] 6.2 `lib/dragNest.ts`: `allowsDragNest(prefs)` and `setDragNest(on)` (one `user_prefs` op) (verify: a vitest that the default allows, `"off"` forbids, and the setter writes one op)
+- [x] 6.3 `useListDrag` with `nest: false`: no inside zone, no sideways depth, no sideways delta for day lists, and a drop under another parent lands at the top level beside it, while a subtask among its siblings keeps its parent (verify: vitest for the rewrite rule; the drag script on the phone story with the switch off drops "Oranges" on the middle of "Onions" as a sibling)
+- [x] 6.4 The display panel shows **Allow tasks to be children of other tasks** on project and Inbox pages, wired to the account preference (verify: a DisplayOptionsBody test that the switch shows and calls back; `make i18n-check` with the new string in every locale)
+- [x] 6.5 `fork/FEATURES.md`, the changelog fragment and the Appearance docs name the switch (verify: `make repo-check`, `make docs-check`)
+
 ## 4. Docs and fork bookkeeping
 
 - [x] 4.1 `fork/FEATURES.md`: the arrival (any density, upstream candidate) and the Roomy finish, with the new selectors added under "Fragile after an upgrade" (verify: the file names `data-arrived`, `--roomy-edge` and `lib/arrivals.ts`)

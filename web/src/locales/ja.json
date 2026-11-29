@@ -7402,6 +7402,7 @@
   "Email project members: {subject}": "プロジェクトのメンバーにメール：{subject}",
   "Time of day": "時刻",
   "Nest subtasks": "サブタスクを入れ子にする",
+  "Allow tasks to be children of other tasks": "タスクを他のタスクの子にできるようにする",
   "Group by time of day (on Today)": "時間帯でグループ化（今日で）",
   "Link to": "リンク先",
   "Link to…": "リンク先…",

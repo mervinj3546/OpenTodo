@@ -7413,6 +7413,7 @@
   "Email project members: {subject}": "Enviar correo a los miembros del proyecto: {subject}",
   "Time of day": "Momento del día",
   "Nest subtasks": "Anidar subtareas",
+  "Allow tasks to be children of other tasks": "Permitir que las tareas sean hijas de otras tareas",
   "Group by time of day (on Today)": "Agrupar por momento del día (en Hoy)",
   "Link to": "Enlazar con",
   "Link to…": "Enlazar con…",

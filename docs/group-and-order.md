@@ -36,7 +36,9 @@ The choice is kept per project and label, follows you to your other devices and 
 
 ## Drag while another order is shown
 
-Dragging a task between others in a project or on a label's page, or moving it with <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd>, while another order is shown switches the page back to **Manual order**, then moves the task. The grouping stays. A project's board and timeline keep their own layout; the button shows in the list layout only.
+Dragging a task, or moving it with <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd>, while another order is shown switches to **Manual order** first. The grouping stays. Boards and timelines keep their layout.
+
+Dropping a task onto the middle of another makes it a subtask; turn off **Allow tasks to be children of other tasks** to stop that on all your devices.
 
 ## Your own order on a label page or saved view
 

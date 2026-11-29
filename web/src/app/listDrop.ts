@@ -44,6 +44,24 @@ export function dropTarget(row: DropRow, zone: DropZone): { parent_id: string | 
   return { parent_id: row.parent, at: zone === 'before' ? { before: row.id } : { after: row.id } }
 }
 
+/**
+ * A drop while dragging may not nest (roomy-polish D9): a target under a parent the task
+ * was not already under lands at the top level instead, before or after the target row's
+ * top-level ancestor; a subtask among its own siblings keeps its parent.
+ */
+export function flatDrop(
+  entry: { parent_id: string | null; at: Placement },
+  taskParent: string | null,
+  target: string,
+  zone: DropZone,
+  parentOf: (id: string) => string | null | undefined,
+): { parent_id: string | null; at: Placement } {
+  if (entry.parent_id === null || entry.parent_id === taskParent) return entry
+  let top = target
+  for (let up = parentOf(top), guard = 0; up && guard < 64; up = parentOf(top), guard++) top = up
+  return { parent_id: null, at: zone === 'before' ? { before: top } : { after: top } }
+}
+
 /** The left edge of a drop line at `depth`: the checkbox of a row at that depth (TaskRow caps the indent at three levels). */
 export const dropIndent = (depth: number, maxIndent: number) => `${Math.min(depth, maxIndent) * 1.5 + 2}rem`
 
