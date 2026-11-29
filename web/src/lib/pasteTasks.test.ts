@@ -4,6 +4,7 @@ import { db, useDatabase } from './db'
 import { createTask, resetDeviceId } from './ops'
 import { addTasksUndoable, addTaskUndoable, subtaskInputs } from './pasteTasks'
 import { redoBatch, topUndo, undoBatch } from './undo'
+import { onArrived } from './arrivals'
 
 let n = 0
 beforeEach(() => {
@@ -75,5 +76,20 @@ describe('addTaskUndoable', () => {
     const first = await createTask({ title: 'first' })
     const id = await addTaskUndoable({ title: 'on top', placement: 'top' })
     expect((await db.tasks.get(id))!.position).toBeLessThan((await db.tasks.get(first))!.position)
+  })
+})
+
+// OpenSpec change roomy-polish, task 1.1: the user's adds report their ids so the rows arrive.
+describe('arrivals', () => {
+  it('a batch and a single add report the created ids; an empty batch and createTask report nothing', async () => {
+    const seen: string[][] = []
+    const off = onArrived((ids) => seen.push([...ids]))
+    try {
+      const added = await addTasksUndoable([{ title: 'Milk' }, { title: 'Eggs' }])
+      const one = await addTaskUndoable({ title: 'Bread' })
+      await addTasksUndoable([])
+      await createTask({ title: 'from a rule' })
+      expect(seen).toEqual([added.ids, [one]])
+    } finally { off() }
   })
 })

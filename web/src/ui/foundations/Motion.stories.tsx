@@ -1,11 +1,11 @@
 // Foundations → Motion (OpenSpec change motion-v2, design-system "Motion sequences in
 // the workbench", design D9): every sequence with a Play control, at rest until
 // played, so the visual baselines are taken at rest. The rows and cards here carry the
-// same attributes the app's rows do (`data-departing`, `data-rolled`, `data-restored`),
+// same attributes the app's rows do (`data-departing`, `data-rolled`, `data-restored`, `data-arrived`),
 // so the sequences are the stylesheet's own; `scripts/ui-check/motion.mjs` plays each
 // story with reduced motion and with no motion and fails on movement that survives.
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState, type ReactNode } from 'react'
+import { useLayoutEffect, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { Button } from '../Button'
 import { Icon } from '../Icon'
@@ -23,9 +23,9 @@ const ROWS: DemoRow[] = [
   { id: 'd', title: 'Draft the quarterly update', meta: 'Today · Work' },
 ]
 
-function Row({ row, done = false, state, card = false }: { row: DemoRow; done?: boolean; state?: 'leave' | 'rolled' | 'restored'; card?: boolean }) {
+function Row({ row, done = false, state, card = false }: { row: DemoRow; done?: boolean; state?: 'leave' | 'rolled' | 'restored' | 'arrived'; card?: boolean }) {
   return (
-    <li data-departing={state === 'leave' ? row.id : undefined} data-rolled={state === 'rolled' || undefined} data-restored={state === 'restored' || undefined}
+    <li data-departing={state === 'leave' ? row.id : undefined} data-rolled={state === 'rolled' || undefined} data-restored={state === 'restored' || undefined} data-arrived={state === 'arrived' || undefined}
       aria-hidden={state === 'leave' || undefined}
       ref={(el) => { if (el && state === 'leave') el.style.setProperty('--row-h', `${el.offsetHeight}px`) }}
       className={`flex items-start gap-2 rounded-control px-2 ${card ? 'border border-default bg-surface py-2 shadow-1' : 'row-pad'}`}>
@@ -87,6 +87,29 @@ function Repeating() {
       <ul key={run}><Row row={row} state={playing ? 'rolled' : undefined} /></ul>
     </Stage>
   )
+}
+
+/** The workbench has no AppearanceProvider: Roomy is set on the root for the story and removed after it. */
+function Roomy({ children }: { children: ReactNode }) {
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute('data-density', 'roomy')
+    return () => document.documentElement.removeAttribute('data-density')
+  }, [])
+  return children
+}
+
+/** A task the user adds arrives (roomy-polish D3): it grows in over the moment, then its tint fades over the emphasis. */
+function Arrival({ roomy = false }: { roomy?: boolean }) {
+  const [run, playing, play] = usePlay(MOMENT_MS + 250)
+  const added = { id: 'n', title: 'Buy oat milk', meta: 'Today · Groceries' }
+  const rows = run > 0 ? [ROWS[0], added, ...ROWS.slice(1)] : ROWS
+  const stage = (
+    <Stage title={roomy ? 'New task on a roomy card' : 'New task'} onPlay={play}
+      note="The op is written at once; the new row grows in over the 400 ms moment while the rows below move down, then its accent tint fades over 250 ms. Reduced motion: a 120 ms fade.">
+      <ul key={run}>{rows.map((r) => <Row key={r.id} row={r} state={playing && r.id === 'n' ? 'arrived' : undefined} />)}</ul>
+    </Stage>
+  )
+  return roomy ? <Roomy>{stage}</Roomy> : stage
 }
 
 function Reflow() {
@@ -178,6 +201,8 @@ export const MotionTokens: StoryObj = { name: 'Tokens', render: () => <Tokens />
 export const CompletionRow: StoryObj = { name: 'Completion', render: () => <Completion /> }
 export const CompletionCard: StoryObj = { name: 'Completion on a card', render: () => <Completion card /> }
 export const RepeatingCompletion: StoryObj = { name: 'Repeating completion', render: () => <Repeating /> }
+export const ArrivalRow: StoryObj = { name: 'New task', render: () => <Arrival /> }
+export const ArrivalRoomy: StoryObj = { name: 'New task on a roomy card', render: () => <Arrival roomy /> }
 export const ListReflow: StoryObj = { name: 'Reflow', render: () => <Reflow /> }
 export const DialogMotion: StoryObj = { name: 'Dialog', render: () => <DialogDemo /> }
 export const SheetMotion: StoryObj = { name: 'Sheet', render: () => <SheetDemo /> }
