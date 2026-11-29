@@ -9039,5 +9039,7 @@
   "Turn into a project": "プロジェクトにする",
   "Its subtasks become the project’s tasks": "サブタスクがプロジェクトのタスクになります",
   "Turned into a project": "プロジェクトにしました",
-  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "選択したタスクのセクション見出しへ移動: . でメニュー、F2 で名前変更、Alt+↑ / Alt+↓ で移動"
+  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "選択したタスクのセクション見出しへ移動: . でメニュー、F2 で名前変更、Alt+↑ / Alt+↓ で移動",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "「コンパクト」は行とサイドバーを詰め、「広め」は各タスクを大きなカードで表示します。",
+  "Roomy": "広め"
 }
