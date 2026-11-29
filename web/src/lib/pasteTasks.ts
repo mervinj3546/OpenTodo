@@ -5,6 +5,7 @@ import { t } from './i18n'
 import { planNewTasks, type Change, type NewTaskInput, type Placement } from './ops'
 import { applyBatch } from './undo'
 import { withFiles } from './attachments'
+import { noteArrived } from './arrivals'
 
 export interface AddedBatch {
   /** The new tasks, in the pasted order. */
@@ -28,6 +29,7 @@ export async function addTasksUndoable(inputs: readonly NewTaskInput[], opts: { 
   const label = addedLabel(inputs.length, opts.subtasks)
   if (inputs.length === 0) return { ids: [], undoId: null, label }
   const { ids, changes } = await planNewTasks(inputs, opts.placement ?? 'bottom')
+  noteArrived(ids) // before the write, so the rows are drawn arriving (roomy-polish D2)
   let undoId: string | null = null
   // Files pasted into quick add go in the same batch, under the same Undo (quick-add-files D1).
   await withFiles(ids, inputs, changes, async (all) => { undoId = (await applyBatch(asCreates(all), { source: 'bulk', label }))?.id ?? null })
@@ -46,6 +48,7 @@ export function subtaskInputs(parent: { id: string; project_id: string | null },
  */
 export async function addTaskUndoable(input: NewTaskInput): Promise<string> {
   const { ids, changes } = await planNewTasks([input], input.placement ?? 'bottom')
+  noteArrived(ids)
   await withFiles(ids, [input], changes, (all) => applyBatch(asCreates(all), { source: 'action', label: addedLabel(1) }))
   return ids[0]
 }

@@ -1520,6 +1520,24 @@ li[data-task-id][data-touch-hold] { background-color: color-mix(in oklab, var(--
   [data-departing] { opacity: 0; transition: opacity var(--duration-ui) ease-out; }
 }
 :root[data-motion="none"] [data-departing] { display: none; }
+/* New task arrival (task-list-presentation "New task arrival", roomy-polish D3): a task
+   the user just added grows in from no height while the rows below move down, fades in,
+   then an accent tint over its own fill fades out. The tint is painted inset (box-shadow), so the
+   row's fill (a phone row's surface, a roomy card) stays under it; --row-ring carries the
+   roomy edge through it. Reduced motion: a 120 ms fade only; no motion: nothing marks it. */
+@keyframes row-arrive { from { block-size: 0; padding-block: 0; margin-block: 0; opacity: 0; } }
+@keyframes row-arrive-tint {
+  from { box-shadow: inset 0 0 0 100vmax var(--ot-accent-soft), var(--row-ring, 0 0 #0000); }
+  to { box-shadow: inset 0 0 0 100vmax transparent, var(--row-ring, 0 0 #0000); }
+}
+[data-arrived] {
+  overflow: hidden; interpolate-size: allow-keywords;
+  animation: row-arrive var(--duration-moment) var(--ease-spring) both,
+    row-arrive-tint var(--duration-emphasis) var(--ease-calm) var(--duration-moment) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-arrived] { animation: row-fade-in var(--duration-ui) var(--ease-calm) both !important; }
+}
 
 /* List reflow (task-list-presentation "List reflow", motion-v2 D4): the rows named for a
    local change slide to their new places within the moment: the slide takes the emphasis
@@ -1783,11 +1801,11 @@ html[dir='rtl'][data-phone-nav]::view-transition-old(root), html[dir='rtl'][data
   }
 }
 
-/* Roomy rows (roomy-density D1, D2): a card with the surface radius and a 4 px gap, the
+/* Roomy rows (roomy-density D1, D2): a card with the surface radius (its edge and gap: the finish below), the
    title two steps above the list size on one 24 px line and a 24 px check. 48 px rows with
    a fine pointer, 56 px on a phone, where the title is at least 17 px whatever the
    theme's list size. Unlayered, so they outrank the row's own utilities and the phone row. */
-:root[data-density="roomy"] .row-pad { padding-block: 0.75rem; padding-inline: 0.75rem; margin-block-end: 0.25rem; border-radius: var(--radius-surface); }
+:root[data-density="roomy"] .row-pad { padding-block: 0.75rem; padding-inline: 0.75rem; border-radius: var(--radius-surface); }
 :root[data-density="roomy"] .row-pad [data-row-title] { font-size: calc(var(--ot-text-list) + 0.125rem); line-height: 1.5rem; }
 :root[data-density="roomy"] .row-pad [data-check-mark] { width: 1.5rem; height: 1.5rem; border-width: 1.5px; }
 :root[data-density="roomy"] .row-pad > [data-row-controls] { width: 1.5rem; height: 1.5rem; margin-top: 0; }
@@ -1814,9 +1832,34 @@ html[dir='rtl'][data-phone-nav]::view-transition-old(root), html[dir='rtl'][data
    each phone row is its own card with the phone card radius and a 4 px gap, and its title
    is at least 17 px. The row clips its swipe layers to its own corners. */
 :root[data-density="roomy"] [data-phone-rows] { overflow: visible; border-radius: 0; }
-:root[data-density="roomy"] [data-phone-row] { overflow: clip; border-radius: var(--radius-phone-card); margin-block-end: 0.25rem; }
+:root[data-density="roomy"] [data-phone-row] { overflow: clip; border-radius: var(--radius-phone-card); }
 :root[data-density="roomy"] [data-phone-row] + [data-phone-row]::before { display: none; }
 :root[data-density="roomy"] [data-phone-row] [data-row-title] { font-size: max(1.0625rem, calc(var(--ot-text-list) + 0.125rem)); }
+/* The roomy card's finish (appearance-preferences "Roomy card finish", roomy-polish D6):
+   a 1 px edge drawn from the text colour, so it is lighter than the card in a dark theme
+   and darker in a light one whatever the theme's border tokens are (the built-in dark
+   border is darker than its cards, Clear Sky's lighter); a faint lift in light, a faint
+   top highlight in dark; 8 px between cards. --row-ring keeps the edge through the
+   arrival tint. High contrast: the high-contrast border, nothing else. */
+:root[data-density="roomy"] { --roomy-edge: color-mix(in oklch, var(--ot-text) 9%, transparent); --row-ring: 0 0 0 1px var(--roomy-edge), 0 1px 3px rgb(15 23 42 / 0.06); }
+:root[data-density="roomy"][data-theme="dark"] { --roomy-edge: color-mix(in oklch, var(--ot-text) 12%, transparent); --row-ring: 0 0 0 1px var(--roomy-edge), inset 0 1px 0 color-mix(in oklch, var(--ot-text) 7%, transparent); }
+html:root[data-contrast="high"][data-density="roomy"] { --row-ring: 0 0 0 1px var(--ot-border); }
+:root[data-density="roomy"] :is(.row-pad, [data-phone-row]) { box-shadow: var(--row-ring); }
+:root[data-density="roomy"] .row-pad, :root[data-density="roomy"] [data-phone-row] { margin-block-end: 0.5rem; }
+:root[data-density="roomy"] [data-phone-row][aria-current="true"] { box-shadow: var(--row-ring), inset 3px 0 0 var(--ot-accent); }
+:root[data-density="roomy"] [data-phone-row][aria-current="true"]:dir(rtl) { box-shadow: var(--row-ring), inset -3px 0 0 var(--ot-accent); }
+/* A roomy card gives under the finger (roomy-polish D7): it dips to 98.5 % at once and
+   comes back up over the 150 ms before the row's lift starts (row-lift-overscroll, the
+   1.01 transform above), so a held press dips and then rises into the same lift. The dip
+   is the separate `scale` property, so it composes with that transform and the lift still
+   settles back through its own transition. A scroll or a release ends the press (lib/dnd
+   clears data-touch-press). Nothing dips under reduced motion or no motion. */
+@keyframes roomy-press { 0% { scale: 1; } 20% { scale: 0.985; } 45% { scale: 0.985; } 100% { scale: 1; } }
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  :root[data-density="roomy"]:not([data-motion="none"]) :is(.row-pad, [data-phone-row])[data-touch-press]:not([data-departing], [data-dragging]) {
+    animation: roomy-press 330ms var(--ease-calm) both;
+  }
+}
 
 /* Full task titles (OpenSpec change full-task-titles, design D2): with the setting on,
    <html> carries data-titles="full" and every row, card and Today title shows in full,

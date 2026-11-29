@@ -54,11 +54,12 @@ type TaskListRowProps = Omit<TaskRowProps, 'motion' | 'labels' | 'onToggle' | 'o
 
 /**
  * The sequence a row plays: a ghost departs, a completed row that stayed rolled forward,
- * Undo restores (motion-v2 D2, D3).
+ * Undo restores (motion-v2 D2, D3), a task just added arrives (roomy-polish D1).
  */
 export function rowMotion(task: Task, departure: ReturnType<typeof useDeparture>): RowMotion | undefined {
   if (isGhost(task)) return 'leave'
   if (departure === 'restored') return 'restored'
+  if (departure === 'arrived') return 'arrived'
   if (departure === 'leave' && !task.completed_at) return 'rolled'
   return undefined
 }
