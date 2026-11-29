@@ -18,8 +18,9 @@ export interface SwitchProps {
 
 export function Switch({ checked, onChange, label, description, disabled, hideLabel, id, describedBy }: SwitchProps) {
   const press = useTouchPress()
+  // One line centres on the switch, whose touch area outgrows the track on a phone; with a description the label's first line sits beside the track.
   return (
-    <label className={`inline-flex items-start gap-3 ${disabled ? '' : 'cursor-pointer'}`}>
+    <label className={`inline-flex ${description ? 'items-start' : 'items-center'} gap-3 ${disabled ? '' : 'cursor-pointer'}`}>
       {/* precision-settings D4: a 32 × 18 px track inside the button, so a touch screen's
           44 px minimum grows the hit area around it, never the track itself. */}
       <button
@@ -32,8 +33,8 @@ export function Switch({ checked, onChange, label, description, disabled, hideLa
         onPointerDown={press.down}
         onClick={() => { if (press.byTouch()) selectionHaptic(); onChange(!checked) }}
         data-switch
-        className="mt-px inline-flex shrink-0 items-center justify-center rounded-full
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50"
+        className={`${description ? 'mt-px ' : ''}inline-flex shrink-0 items-center justify-center rounded-full
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50`}
       >
         <span aria-hidden="true" className={`relative inline-flex h-[1.125rem] w-8 items-center rounded-full border transition duration-(--duration-ui) ease-calm
           ${checked ? 'border-accent bg-accent' : 'border-strong bg-selected'}`}>
