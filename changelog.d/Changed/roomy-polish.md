@@ -1,1 +1,2 @@
 - **Roomy cards have a fine edge and more room.** Each card gets a 1 px edge that follows your theme, with a faint highlight in dark themes and a faint lift in light ones, and 8 px between cards. On a phone a card dips slightly under your finger.
+- **On a phone, a held task shows it's ready to move.** After a short hold its circle turns into a grip and the card lifts with a shadow, so you can start dragging straight away instead of guessing how long to hold.

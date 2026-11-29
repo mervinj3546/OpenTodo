@@ -45,6 +45,8 @@ Any density. A task you add (quick add, the add sheet, the palette, paste, share
 | The motion | `web/src/index.css`, "New task arrival" (`row-arrive`, `row-arrive-tint`) |
 | Tests and workbench | `motion.test.ts`, `arrivalReveal.test.ts`, `pasteTasks.test.ts`, `taskRow.test.tsx`; `Foundations/Motion/New task` and `New task on a roomy card` |
 
+**Ready to drag on a phone (roomy-polish D8).** Once the 350 ms hold arms (`data-touch-hold`), the phone row's circle turns into an accent grip (`[data-hold-grip]` in `PhoneRow.tsx`) and the row lifts to 1.03 with `--shadow-3` and an accent ring. The grip stays through the drag. Any density. Test: `web/src/phone/components/phoneRowHold.test.tsx`.
+
 **Fragile after an upgrade:** it reuses upstream's departure store (`Departure`, `setDeparture`) and the add funnel in `pasteTasks.ts`. If upstream adds another add path that skips `pasteTasks.ts`, that path won't animate. Check: `grep -n noteArrived web/src/lib/pasteTasks.ts` (two calls), then add a task on the phone and watch it grow in.
 
 ### Photo viewer in the phone apps (OpenSpec change `attachment-viewer`)
