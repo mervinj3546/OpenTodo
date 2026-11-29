@@ -91,6 +91,8 @@ export interface DisplayPanelProps<V extends PanelValue = ViewDisplay> {
   /** Today's Wait for start times (#3195, start-time-due-today): synced for the account, off by default. */
   startHold?: { on: boolean; onChange: (on: boolean) => void }
   alsoShow?: { value: string; views: readonly { id: string; name: string }[]; onChange: (id: string) => void }
+  /** Allow tasks to be children of other tasks (roomy-polish D9): the account's drag-nesting switch, on lists that nest. */
+  nesting?: { allowed: boolean; onChange: (on: boolean) => void }
   /** Puts every option back (builtin-view-options D7); given only while an option differs from the default. */
   onReset?: () => void
 }
