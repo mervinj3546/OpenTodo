@@ -65,6 +65,15 @@ describe('preference', () => {
     expect(css.indexOf(':root[data-density="roomy"] .row-pad [data-row-title]')).toBeGreaterThan(css.indexOf('[data-row-title] { font-size: calc(var(--ot-text-list) + 0.09375rem); }'))
   })
 
+  it('the phone screens draw each roomy row as its own card (roomy-density D7)', () => {
+    expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-rows\] \{ overflow: visible; border-radius: 0; \}/)
+    expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \{ overflow: clip; border-radius: var\(--radius-phone-card\); margin-block-end: 0\.25rem; \}/)
+    expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \+ \[data-phone-row\]::before \{ display: none; \}/)
+    expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \[data-row-title\] \{ font-size: max\(1\.0625rem, calc\(var\(--ot-text-prose\) \+ 0\.125rem\)\); \}/)
+    // After the phone list's own card and hairline rules, so Roomy wins at equal weight.
+    expect(css.indexOf(':root[data-density="roomy"] [data-phone-rows]')).toBeGreaterThan(css.indexOf('[data-phone-rows] [data-phone-row] { border-radius: 0; }'))
+  })
+
   it('the stylesheet tightens rows under compact and keeps touch targets on coarse pointers', () => {
     expect(css).toMatch(/\.row-pad \{ padding-block: 0\.5rem; \}/)
     expect(css).toMatch(/:root\[data-density="compact"\] \.row-pad \{ padding-block: 0\.375rem; \}/) // 32 px rows (precision-tokens D5)
