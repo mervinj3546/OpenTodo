@@ -80,6 +80,18 @@ This came from use on the iOS app. The hold arms at 350 ms (`TOUCH_HOLD_MS`) and
 
 Rejected: a CSS mask of the grip glyph on the circle (a second copy of the icon's path in the stylesheet), and React state for the hold (a redraw of the row in the frame the hold arms).
 
+### D9. A switch that keeps drags from nesting
+
+A drag nests a task three ways (manual-ordering, drop-depth): the middle half of a row is an `inside` zone (`dropZone`), the drop line between rows takes a depth from the pointer's sideways movement (`pointedDepth` within `gapDepths`, up to one deeper than the row above), and a drop just after an expanded parent lands as its first child (`dropTarget`). The day lists resolve a line's depth the same way (`today.resolve` with the sideways delta).
+
+The preference is a new additive `user_prefs` field, `drag_nest`, a string: `""` (the default) is on and `"off"` is off, the same string-flag convention as `focus_auto_start`. The Go `Schema` declares it, and the generated op schema is regenerated with `UPDATE_OP_SCHEMA=1 go test ./internal/sync -run TestGeneratedOpSchema`, run in the build's pinned `golang` image because this machine has no Go. It's an account preference, not a list display option, because one switch was asked for. A per-list field would need a field per scope kind and setting it again in every list.
+
+With it off, `useListDrag` passes `allowInside: false` to `zoneUnder` (halves, never `inside`), skips the gap depth (no sideways levels), and passes no sideways delta to the day lists. At drop time a computed target whose parent is neither null nor the task's current parent is rewritten to the top level, before or after the target row's top-level ancestor (found through the rows' `parent` chain). This catches the "after an expanded parent" case and anything the zone rules miss. A subtask moved among its siblings keeps its parent because its own parent passes the check.
+
+The switch sits in the display panel the way the board's Colour by does: a value outside the list's display, passed as a `nesting` prop with its own setter, shown on project and Inbox pages. Keyboard indent, the row menu and the task page don't go through the drag, so they're untouched.
+
+Rejected: a per-list display option (asked for once for the whole account), and hiding the inside zone in CSS (the drop decision is in code).
+
 ## Interface budget
 
 No chrome, properties, destinations, scroll regions or shortcuts are added. The arrival and the finish are presentation on existing rows.

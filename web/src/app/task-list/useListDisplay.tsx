@@ -7,17 +7,22 @@
 // A project's board offers Order by, its direction (board-order-by D1) and Completed tasks.
 // `people`: how many others share a project with you; Today offers Group by Assignee with one or more.
 // `todayChanged`: Today keeps a day order, which Reset clears.
-import { useCallback, type ReactNode } from 'react'
+import { useCallback, useMemo, type ReactNode } from 'react'
 import { DISPLAY_KINDS, isBuiltinScope, isDefaultDisplay, listSortOptions, offeredGroups, resetListDisplay, setListDisplay, useTodayTiles, type DisplayScope, type ListDisplay } from '../../lib/listDisplay'
 import type { RowLayout } from '../../lib/rowLayout'
-import type { FieldDef } from '../../lib/types'
+import { allowsDragNest, setDragNest } from '../../lib/dragNest'
+import type { FieldDef, UserPrefs } from '../../lib/types'
 import { act } from '../actionError'
 import { DisplayPanel, DisplayPopover } from '../views/DisplayPanel'
 import { DESKTOP_HEADER_QUERY, useMediaQuery } from '../../ui'
 import { useDisplayKeys } from '../views/useDisplayKeys'
 import { useStartHoldOption, useTodayViewOption } from './useTodayView'
 
-export function useListDisplay(display: ListDisplay | undefined, scope: DisplayScope | null, shown: boolean, sortFields: readonly FieldDef[], account: RowLayout, todayChanged = false, people = 0, board = false): { control: ReactNode; panel: (lead: ReactNode, trigger?: ReactNode) => ReactNode; onReorder: () => void; tilesShown: boolean } {
+export function useListDisplay(display: ListDisplay | undefined, scope: DisplayScope | null, shown: boolean, sortFields: readonly FieldDef[], account: RowLayout, todayChanged = false, people = 0, board = false, nest?: { prefs: Pick<UserPrefs, 'drag_nest'> | null | undefined; offered: boolean }): { control: ReactNode; panel: (lead: ReactNode, trigger?: ReactNode) => ReactNode; onReorder: () => void; tilesShown: boolean; dragNest: boolean } {
+  // Allow tasks to be children of other tasks (roomy-polish D9): one account switch, offered where lists nest.
+  const dragNest = allowsDragNest(nest?.prefs)
+  const offered = !!nest?.offered
+  const nesting = useMemo(() => offered ? { allowed: dragNest, onChange: (on: boolean) => act(setDragNest(on)) } : undefined, [offered, dragNest])
   // Today's tiles (phone-today-tiles-option D1): shown unless this device hides them; Cards is offered on a phone's Today only.
   const tiles = useTodayTiles(!useMediaQuery(DESKTOP_HEADER_QUERY) && scope?.kind === 'today')
   // Today's Also show (today-also-shows): a saved view Today lists too.
@@ -44,9 +49,9 @@ export function useListDisplay(display: ListDisplay | undefined, scope: DisplayS
   // A project's layout (and the timeline's scale, the columns) opens the panel: every layout has the button (header-diet).
   const panel = (lead?: ReactNode, trigger?: ReactNode) => on ? (
     <DisplayPanel<ListDisplay> lead={lead} trigger={trigger} value={value!} onChange={(patch) => act(setListDisplay(scope, patch))}
-      groupOptions={groups} sortOptions={sorts} sortFields={fields} tiles={tiles.option} alsoShow={alsoShow} startHold={startHold}
+      groupOptions={groups} sortOptions={sorts} sortFields={fields} tiles={tiles.option} alsoShow={alsoShow} startHold={startHold} nesting={nesting}
       onReset={isBuiltinScope(scope) && (todayChanged || !isDefaultDisplay(scope.kind, display, account)) ? () => act(resetListDisplay(scope)) : undefined} />
   ) : lead ? <DisplayPopover lead={lead} trigger={trigger} /> : null
   const control = panel()
-  return { control, panel, onReorder, tilesShown: tiles.shown }
+  return { control, panel, onReorder, tilesShown: tiles.shown, dragNest }
 }

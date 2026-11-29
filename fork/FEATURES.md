@@ -47,6 +47,8 @@ Any density. A task you add (quick add, the add sheet, the palette, paste, share
 
 **Ready to drag on a phone (roomy-polish D8).** Once the 350 ms hold arms (`data-touch-hold`), the phone row's circle turns into an accent grip (`[data-hold-grip]` in `PhoneRow.tsx`) and the row lifts to 1.03 with `--shadow-3` and an accent ring. The grip stays through the drag. Any density. Test: `web/src/phone/components/phoneRowHold.test.tsx`.
 
+**Allow tasks to be children of other tasks (roomy-polish D9).** A switch in the display panel of a project's list and the Inbox, stored as the additive account pref `drag_nest` (`""` on, `"off"` off; an official image ignores it). Off, a drag never nests: no inside zone, no sideways depth, and a drop under another parent lands beside its top-level ancestor (`flatDrop` in `web/src/app/listDrop.ts`, gated by `DragSource.nest` in `useListDrag.ts`). Files: `web/src/lib/dragNest.ts`, `DisplayOptionsBody.tsx` (`data-display-nesting`), `useListModel.ts`. Tests: `dragNest.test.ts`, `listDrop.test.ts`, `views/displayNesting.test.tsx`. Fragile: a new drop path in `useListDrag.ts` that skips the `nest` check would nest again.
+
 **Fragile after an upgrade:** it reuses upstream's departure store (`Departure`, `setDeparture`) and the add funnel in `pasteTasks.ts`. If upstream adds another add path that skips `pasteTasks.ts`, that path won't animate. Check: `grep -n noteArrived web/src/lib/pasteTasks.ts` (two calls), then add a task on the phone and watch it grow in.
 
 ### Photo viewer in the phone apps (OpenSpec change `attachment-viewer`)

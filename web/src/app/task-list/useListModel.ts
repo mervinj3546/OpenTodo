@@ -452,7 +452,7 @@ export function useListModel(route: ListRoute, userId?: string) {
   // The viewer and the people of their shared projects: Today grouped by assignee (group-by-assignee).
   const directory = useMemo(() => ({ me: userId ?? null, members: membersFrom(memberships) }), [userId, memberships])
   const offered = useOfferedDisplay(display, subProjectsOffered, projectId, reusable, projectCompleted, board)
-  const listDisplay = useListDisplay(offered, displayScope, !projectId || layout.viewMode === 'list', sortFields, account, todayChanged, otherPeople(directory), board)
+  const listDisplay = useListDisplay(offered, displayScope, !projectId || layout.viewMode === 'list', sortFields, account, todayChanged, otherPeople(directory), board, { prefs: accountPrefs, offered: (route.view === 'project' || route.view === 'inbox') && !layout.board })
   const savedOrder = route.view === 'label' ? labelRow?.manual_order : todayOrder
   const manualOrder = useMemo(() => route.view === 'label' || savedOrder ? orderRank(savedOrder) : undefined, [route.view, savedOrder])
   const { completedTasks, completedTree } = useCompletedGroup(showProjectCompleted || showViewCompleted, projectId ? doneBySection : viewDone, keep, taskMap, collapsed, { display: route.view === 'upcoming' || (displayScope && DISPLAY_KINDS[displayScope.kind].fixed) ? undefined : display, projects, fields: sortFields, score, fieldPlacement })
@@ -544,7 +544,7 @@ export function useListModel(route: ListRoute, userId?: string) {
     withSubProjects,
     allTasks, taskMap, progress, blocked, flow, habits, ...filter, logbook, logbookLimit, setLogbookLimit, completedDisplay, completedQuery, setCompletedQuery, rowHidden: route.view === 'completed' ? completedDisplay.hidden : display?.hidden, // Show on rows; Completed's own (completed-view-options D1)
     collapsed, toggleCollapsed, ...layout, tree, columns, columnChoices, columnsBy, groups: projectedGroups, rows, ownRows, siblingPos, timeColumn, slotsOff, doneBySection,
-    showCompleted, completedTasks, completedTree, completedOpen, completedKey, display, displayScope, listDisplay, urgency, nested, dayParts, closed, upcomingToday, upcomingThrough,
+    showCompleted, completedTasks, completedTree, completedOpen, completedKey, display, displayScope, listDisplay, dragNest: listDisplay.dragNest, urgency, nested, dayParts, closed, upcomingToday, upcomingThrough,
     queryFilter: queryKey ? queryFilter : null,
     /** Habits is on and this is Today (habits-home D3): the strip lists its habits. Today's tiles show on this device (phone-today-tiles-option D1). */
     todayHabits, tilesShown: listDisplay.tilesShown,

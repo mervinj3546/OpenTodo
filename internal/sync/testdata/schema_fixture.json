@@ -458,6 +458,7 @@
       "day_start",
       "deadline_dates",
       "density",
+      "drag_nest",
       "energy",
       "energy_own",
       "favourites",
