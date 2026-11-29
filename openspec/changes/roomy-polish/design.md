@@ -74,6 +74,12 @@ The gap goes from 4 px to 8 px. `.row-pad`'s 0.25 rem bottom margin in the exist
 
 This was found during apply. A touch row already carries `data-touch-press` (lib/dnd, set from the touch until the hold ends, cleared by a scroll), and task-list-presentation requires a held row to rise towards its dragged look: `transform: scale(1.01)` after a 150 ms delay. A `:active { transform: scale(.985) }` would fight that rule. So the dip keys on `data-touch-press` and animates the separate `scale` property. It goes down in about 65 ms, holds, and is back at 1 by about 330 ms, as the 1.01 transform rises, and the two compose. A tap reads as a press, and a hold dips and then rises into the same lift as before, which still settles back through its own transition. A scroll clears the attribute, so scrolling a list doesn't dip cards. Releasing mid-dip snaps the 1.5 % back in one frame, because an animation can't be transitioned out of. That's well inside the interface duration and reads as the release. A swipe translates the row's children (`movable(row)`), not the row, so it composes too.
 
+### D8. Ready to drag on a phone
+
+This came from use on the iOS app. The hold arms at 350 ms (`TOUCH_HOLD_MS`) and sets `data-touch-hold` on the row (`useListDrag`'s `onHoldChange`, `rowHold.ts`), but the only sign was an 8 % accent tint after the 1.01 rise. People held for seconds because they couldn't tell the row was ready. `PhoneRow` draws a hidden `[data-hold-grip]` (the `grip-vertical` icon) beside `[data-check-mark]` inside the check button. The stylesheet swaps them while the row is `[data-touch-hold]` or `[data-dragging]`, so React doesn't redraw on the hold, and the hold stays the DOM attribute lib/dnd already sets. An armed row lifts to `scale(1.03)` with `--shadow-3` and an accent ring over the 1.01 rise, using the spring over the emphasis duration. Under reduced motion only the shadow, the ring and the grip show. It's in every density, because the phone row is the same in all of them. Only the phone row is changed: the desktop and tablet `TaskRow` keeps its own grip handle, and its function is at the lint's length limit.
+
+Rejected: a CSS mask of the grip glyph on the circle (a second copy of the icon's path in the stylesheet), and React state for the hold (a redraw of the row in the frame the hold arms).
+
 ## Interface budget
 
 No chrome, properties, destinations, scroll regions or shortcuts are added. The arrival and the finish are presentation on existing rows.

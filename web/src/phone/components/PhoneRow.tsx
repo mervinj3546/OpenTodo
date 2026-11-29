@@ -98,6 +98,8 @@ export function PhoneRow({ row, readOnly = false, swipe, onToggle, onOpen, depth
           <span aria-hidden data-check-mark className={`flex h-6 w-6 items-center justify-center rounded-full border-2 ${row.done ? 'border-transparent bg-faint text-on-accent' : RING[row.priority]}`}>
             {row.done && <Icon name="check" size="xs" />}
           </span>
+          {/* Shown in place of the circle while the row is held ready to drag (roomy-polish D8). */}
+          <span aria-hidden data-hold-grip className="hidden h-6 w-6 items-center justify-center text-accent"><Icon name="grip-vertical" size="md" /></span>
         </button>
       )}
       {inline ? <div className="flex min-h-14 min-w-0 flex-1 items-center py-1 pe-2" data-phone-inline>{inline}</div> : (

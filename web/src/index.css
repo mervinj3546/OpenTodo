@@ -1712,6 +1712,24 @@ html:root[data-contrast="high"][data-density="roomy"] { --row-ring: 0 0 0 1px va
 :root[data-density="roomy"] .row-pad, :root[data-density="roomy"] [data-phone-row] { margin-block-end: 0.5rem; }
 :root[data-density="roomy"] [data-phone-row][aria-current="true"] { box-shadow: var(--row-ring), inset 3px 0 0 var(--ot-accent); }
 :root[data-density="roomy"] [data-phone-row][aria-current="true"]:dir(rtl) { box-shadow: var(--row-ring), inset -3px 0 0 var(--ot-accent); }
+/* Ready to drag on a phone (task-list-presentation "Ready-to-drag mark on a phone",
+   roomy-polish D8): once the hold arms (data-touch-hold, set by the list's drag) the row's
+   circle turns into the accent grip and the row lifts clearly over the 1.01 rise, with the
+   deep lift and an accent ring; the grip stays through the drag. Reduced motion: no growth. */
+[data-phone-row]:is([data-touch-hold], [data-dragging]) [data-phone-check] > [data-check-mark] { display: none; }
+[data-phone-row]:is([data-touch-hold], [data-dragging]) [data-phone-check] > [data-hold-grip] { display: flex; }
+li[data-phone-row][data-touch-hold]:not([data-dragging]) {
+  z-index: 2;
+  box-shadow: var(--shadow-3), 0 0 0 1.5px color-mix(in oklch, var(--ot-accent) 55%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="none"]) li[data-phone-row][data-touch-hold]:not([data-dragging]) {
+    transform: scale(1.03);
+    /* Restated: the press rule's rise (above) would otherwise keep its lighter lift here. */
+    box-shadow: var(--shadow-3), 0 0 0 1.5px color-mix(in oklch, var(--ot-accent) 55%, transparent);
+    transition: transform var(--duration-emphasis) var(--ease-spring), box-shadow var(--duration-emphasis) var(--ease-spring);
+  }
+}
 /* A roomy card gives under the finger (roomy-polish D7): it dips to 98.5 % at once and
    comes back up over the 150 ms before the row's lift starts (row-lift-overscroll, the
    1.01 transform above), so a held press dips and then rises into the same lift. The dip
