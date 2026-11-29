@@ -1067,7 +1067,6 @@
   "Community": "コミュニティ",
   "Community translation, some text in English": "コミュニティ翻訳。一部は英語で表示されます",
   "Compact": "コンパクト",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "コンパクトにすると行、ヘッダー、サイドバーが詰まります。タッチ領域の大きさは変わりません。",
   "Compare the samples in daylight and in the evening before ordering.": "注文する前に、日中と夕方にサンプルを比べる。",
   "Comparison": "比較",
   "Compatible endpoint": "互換エンドポイント",
@@ -8201,5 +8200,7 @@
   "Copy subtasks to project": "サブタスクをプロジェクトにコピー",
   "Copied {subtasks} to {target}": "{subtasks}を {target} にコピーしました",
   "Share with": "共有先",
-  "Nobody": "なし"
+  "Nobody": "なし",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "「コンパクト」は行とサイドバーを詰め、「広め」は各タスクを大きなカードで表示します。",
+  "Roomy": "広め"
 }

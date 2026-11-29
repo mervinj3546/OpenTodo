@@ -1132,7 +1132,6 @@
   "Community": "المجتمع",
   "Community translation, some text in English": "ترجمة مجتمعية، بعض النصوص بالإنجليزية",
   "Compact": "مضغوط",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "الوضع المضغوط يقلّص الصفوف والترويسات والشريط الجانبي؛ وتبقى أهداف اللمس بحجمها الكامل.",
   "Compare the samples in daylight and in the evening before ordering.": "قارن العيّنات في ضوء النهار وفي المساء قبل الطلب.",
   "Comparison": "مقارنة",
   "Compatible endpoint": "نقطة نهاية متوافقة",
@@ -8201,5 +8200,7 @@
   "Copy subtasks to project": "نسخ المهام الفرعية إلى مشروع",
   "Copied {subtasks} to {target}": "نُسخت {subtasks} إلى {target}",
   "Share with": "مشاركة مع",
-  "Nobody": "لا أحد"
+  "Nobody": "لا أحد",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "يضغط «مضغوط» الصفوف والشريط الجانبي؛ ويعرض «فسيح» كل مهمة كبطاقة أكبر.",
+  "Roomy": "فسيح"
 }
