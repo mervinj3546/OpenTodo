@@ -7,6 +7,8 @@ import { flushSync } from 'react-dom'
 import { useCallback, useSyncExternalStore } from 'react'
 import { playHaptic } from '../lib/haptics'
 import { resettable } from '../lib/moduleState'
+import { onArrived } from '../lib/arrivals'
+import { revealArrival } from './task-list/arrivalReveal'
 
 /** A duration token in milliseconds, or the fallback when the stylesheet has none (tests). */
 function tokenMs(name: string, fallback: number): number {
@@ -39,8 +41,11 @@ export function noMotion(): boolean {
 
 // ---- departing rows (motion-v2 D2, D3) ----
 
-/** `leave`: completed, playing its sequence; `restored`: brought back by Undo, fading in. */
-export type Departure = 'leave' | 'restored'
+/**
+ * `leave`: completed, playing its sequence; `restored`: brought back by Undo, fading in;
+ * `arrived`: just added on this device, growing in (roomy-polish D1).
+ */
+export type Departure = 'leave' | 'restored' | 'arrived'
 
 const RESTORE_MS = 120
 let departures: ReadonlyMap<string, Departure> = new Map()
@@ -76,6 +81,19 @@ export function cancelDeparture(id: string): void {
   if (noMotion()) setDeparture(id, null)
   else setDeparture(id, 'restored', RESTORE_MS)
 }
+
+/**
+ * Tasks the user just added (roomy-polish D1, D2): their rows grow in for the moment
+ * and the accent tint fades over the emphasis after it; 120 ms of fade under reduced
+ * motion; nothing under no motion. A completion meanwhile replaces it with `leave`.
+ */
+export function markArrived(ids: readonly string[]): void {
+  if (noMotion()) return
+  const ms = prefersReducedMotion() ? RESTORE_MS : momentMs() + emphasisMs()
+  for (const id of ids) if (!departures.has(id)) setDeparture(id, 'arrived', ms)
+  if (ids[0]) revealArrival(ids[0], ms)
+}
+onArrived(markArrived)
 
 /** Ends every running departure (Undo restores the last action, whichever rows it touched). */
 export function cancelDepartures(): void {

@@ -52,6 +52,7 @@ export function PhoneTaskRow({ task, selected = false, contextual, depth = 0, pr
         attrs={{
           'data-task-id': departing ? undefined : task.id,
           'data-departing': departing ? task.id : undefined,
+          'data-arrived': motion === 'arrived' ? '' : undefined,
           'data-contextual': contextual ? '' : undefined,
           'data-held': held ? '' : undefined,
           'data-drop-target': dropKey,

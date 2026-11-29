@@ -1,0 +1,1 @@
+- **New tasks slide into the list.** A task you add from quick add, the phone's add sheet, the palette, a pasted list or a subtask field grows into place while the tasks below move down, with a brief tint, and the list scrolls to it if it landed out of view. With reduced motion it only fades in.

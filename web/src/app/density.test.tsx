@@ -50,7 +50,7 @@ describe('preference', () => {
     // The fill has zero specificity so hover, selected and ticked paint over it, and steps from what the list sits on.
     expect(css).toMatch(/:where\(:root\[data-density="roomy"\] \.row-pad\) \{ background-color: var\(--ot-raised\); \}/)
     expect(css).toMatch(/@media screen and \(width < 48rem\) \{ :where\(:root\[data-density="roomy"\] \.row-pad\) \{ background-color: var\(--ot-surface\); \} \}/)
-    expect(css).toMatch(/:root\[data-density="roomy"\] \.row-pad \{ padding-block: 0\.75rem; padding-inline: 0\.75rem; margin-block-end: 0\.25rem; border-radius: var\(--radius-surface\); \}/)
+    expect(css).toMatch(/:root\[data-density="roomy"\] \.row-pad \{ padding-block: 0\.75rem; padding-inline: 0\.75rem; border-radius: var\(--radius-surface\); \}/)
     expect(css).toMatch(/:root\[data-density="roomy"\] \.row-pad \[data-check-mark\] \{ width: 1\.5rem; height: 1\.5rem;/)
     expect(css).toMatch(/:root\[data-density="roomy"\] \.row-pad > \[data-row-open\] \{ min-height: 3\.5rem;/) // 56 px on a phone
     expect(css).toMatch(/font-size: max\(1\.0625rem, calc\(var\(--ot-text-list\) \+ 0\.125rem\)\)/) // at least 17 px on a phone
@@ -65,9 +65,34 @@ describe('preference', () => {
     expect(css.indexOf(':root[data-density="roomy"] .row-pad [data-row-title]')).toBeGreaterThan(css.indexOf('[data-row-title] { font-size: calc(var(--ot-text-list) + 0.09375rem); }'))
   })
 
+  // OpenSpec change roomy-polish, tasks 2.1-2.3: the card's edge, gap and press.
+  it('a roomy card has an edge from the text colour, a light lift or a dark highlight, and 8 px between cards', () => {
+    expect(css).toMatch(/:root\[data-density="roomy"\] \{ --roomy-edge: color-mix\(in oklch, var\(--ot-text\) 9%, transparent\); --row-ring: 0 0 0 1px var\(--roomy-edge\), 0 1px 3px /)
+    expect(css).toMatch(/:root\[data-density="roomy"\]\[data-theme="dark"\] \{ --roomy-edge: color-mix\(in oklch, var\(--ot-text\) 12%, transparent\); --row-ring: 0 0 0 1px var\(--roomy-edge\), inset 0 1px 0 /)
+    expect(css).toMatch(/html:root\[data-contrast="high"\]\[data-density="roomy"\] \{ --row-ring: 0 0 0 1px var\(--ot-border\); \}/)
+    expect(css).toMatch(/:root\[data-density="roomy"\] :is\(\.row-pad, \[data-phone-row\]\) \{ box-shadow: var\(--row-ring\); \}/)
+    expect(css).toMatch(/:root\[data-density="roomy"\] \.row-pad, :root\[data-density="roomy"\] \[data-phone-row\] \{ margin-block-end: 0\.5rem; \}/)
+    // The current row keeps its accent bar beside the edge, on both sides.
+    expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\]\[aria-current="true"\] \{ box-shadow: var\(--row-ring\), inset 3px 0 0 var\(--ot-accent\); \}/)
+    expect(css).toMatch(/\[aria-current="true"\]:dir\(rtl\) \{ box-shadow: var\(--row-ring\), inset -3px 0 0 var\(--ot-accent\); \}/)
+    // After the phone row's own current-row bar, so it is not lost under the edge.
+    expect(css.indexOf(':root[data-density="roomy"] [data-phone-row][aria-current="true"]')).toBeGreaterThan(css.indexOf('[data-phone-row][aria-current="true"] { box-shadow: inset 3px 0 0 var(--ot-accent); }'))
+  })
+
+  it('a pressed roomy card dips, then comes back up as the hold lift starts; never under reduced or no motion, nor while departing or dragged', () => {
+    expect(css).toMatch(/@keyframes roomy-press \{ 0% \{ scale: 1; \} 20% \{ scale: 0\.985; \} 45% \{ scale: 0\.985; \} 100% \{ scale: 1; \} \}/)
+    const press = css.slice(css.indexOf('@keyframes roomy-press'))
+    expect(press).toMatch(/@media \(pointer: coarse\) and \(prefers-reduced-motion: no-preference\) \{\s*:root\[data-density="roomy"\]:not\(\[data-motion="none"\]\) :is\(\.row-pad, \[data-phone-row\]\)\[data-touch-press\]:not\(\[data-departing\], \[data-dragging\]\) \{\s*animation: roomy-press 330ms/)
+  })
+
+  it('other densities get no edge, lift, highlight or press dip', () => {
+    for (const rule of css.match(/[^}]*--row-ring:[^}]*\}/g) ?? []) expect(rule).toMatch(/data-density="roomy"/)
+    for (const rule of css.match(/[^{}]*\{\s*animation: roomy-press/g) ?? []) expect(rule).toMatch(/data-density="roomy"/)
+  })
+
   it('the phone screens draw each roomy row as its own card (roomy-density D7)', () => {
     expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-rows\] \{ overflow: visible; border-radius: 0; \}/)
-    expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \{ overflow: clip; border-radius: var\(--radius-phone-card\); margin-block-end: 0\.25rem; \}/)
+    expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \{ overflow: clip; border-radius: var\(--radius-phone-card\); \}/)
     expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \+ \[data-phone-row\]::before \{ display: none; \}/)
     expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \[data-row-title\] \{ font-size: max\(1\.0625rem, calc\(var\(--ot-text-list\) \+ 0\.125rem\)\); \}/)
     // After the phone list's own card and hairline rules, so Roomy wins at equal weight.

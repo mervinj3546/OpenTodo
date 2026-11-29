@@ -20,9 +20,11 @@ Settings → Appearance → Density offers **Compact · Comfortable · Roomy**. 
 | Tests | Stylesheet and behaviour assertions | `web/src/app/density.test.tsx` |
 | Workbench | `Screens/Phone/Shopping list, roomy` | `web/src/app/phone.stories.tsx` |
 
+| **Card finish (roomy-polish D6, D7)** | A 1 px edge from the text colour (`--roomy-edge`, `--row-ring`): a faint lift in light, a top highlight in dark, the high-contrast border under high contrast. 8 px between cards. On touch the card dips to 98.5 % on `data-touch-press` (the `scale` property, so it composes with the hold's rise) | `web/src/index.css`, the block "The roomy card's finish" after the phone rules |
+
 Dropped: **D5, a large project title on a phone.** From 1.11 upstream's phone screens show it in every density.
 
-**Fragile after an upgrade:** Roomy is pure CSS keyed on upstream's markup (`.row-pad`, `[data-row-title]`, `[data-check-mark]`, `[data-row-open]`, `[data-row-grip]`, `[data-leading-slot]`, `[data-phone-row]`, `[data-phone-rows]`, `[data-sidebar-item]`). A rebase can merge cleanly while the look silently stops applying, which is what happened at 1.11. After each upgrade:
+**Fragile after an upgrade:** Roomy is pure CSS keyed on upstream's markup (`data-touch-press`, `.row-pad`, `[data-row-title]`, `[data-check-mark]`, `[data-row-open]`, `[data-row-grip]`, `[data-leading-slot]`, `[data-phone-row]`, `[data-phone-rows]`, `[data-sidebar-item]`). A rebase can merge cleanly while the look silently stops applying, which is what happened at 1.11. After each upgrade:
 
 ```sh
 grep -rn 'row-pad\|data-phone-row' web/src --include=*.tsx | grep -v test   # the selectors still exist on the rows the phone shows
@@ -30,6 +32,20 @@ grep -n 'roomy' web/src/index.css                                         # our 
 ```
 
 Then look at a list on the phone with Roomy on: separate rounded cards with gaps, no hairlines.
+
+### New task arrival (OpenSpec change `roomy-polish`)
+
+Any density. A task you add (quick add, the add sheet, the palette, paste, share capture, the calendar dialog, subtasks) grows into the list, then its accent tint fades. The list scrolls to it if it's off screen, and focus stays in the field. Reduced motion: a 120 ms fade. Tasks from sync, the assistant, rules and templates just appear. **Upstream candidate**: nothing in it is Roomy-specific.
+
+| Piece | Where |
+| --- | --- |
+| The report: `addTasksUndoable` / `addTaskUndoable` call `noteArrived(ids)` before the write | `web/src/lib/arrivals.ts`, `web/src/lib/pasteTasks.ts` |
+| The `arrived` departure, its timing and the reveal | `web/src/app/motion.ts` (`markArrived`), `web/src/app/task-list/arrivalReveal.ts` |
+| `data-arrived` on the row | `web/src/app/TaskRow.tsx`, `web/src/phone/screens/PhoneTaskRow.tsx`, `rowMotion()` in `web/src/app/task-list/TaskListRow.tsx` |
+| The motion | `web/src/index.css`, "New task arrival" (`row-arrive`, `row-arrive-tint`) |
+| Tests and workbench | `motion.test.ts`, `arrivalReveal.test.ts`, `pasteTasks.test.ts`, `taskRow.test.tsx`; `Foundations/Motion/New task` and `New task on a roomy card` |
+
+**Fragile after an upgrade:** it reuses upstream's departure store (`Departure`, `setDeparture`) and the add funnel in `pasteTasks.ts`. If upstream adds another add path that skips `pasteTasks.ts`, that path won't animate. Check: `grep -n noteArrived web/src/lib/pasteTasks.ts` (two calls), then add a task on the phone and watch it grow in.
 
 ### Photo viewer in the phone apps (OpenSpec change `attachment-viewer`)
 

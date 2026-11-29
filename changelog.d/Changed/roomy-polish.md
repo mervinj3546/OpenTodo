@@ -1,0 +1,1 @@
+- **Roomy cards have a fine edge and more room.** Each card gets a 1 px edge that follows your theme, with a faint highlight in dark themes and a faint lift in light ones, and 8 px between cards. On a phone a card dips slightly under your finger.
