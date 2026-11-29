@@ -8836,5 +8836,7 @@
   "Counts from the deadline of “{title}”.": "「{title}」の締め切りから数えます。",
   "Counts from the due date of “{title}”.": "「{title}」の予定日から数えます。",
   "Go to Goals (while Goals is on)": "ゴールへ移動（ゴールがオンのとき）",
-  "Go to People (while People is on)": "メンバーへ移動（メンバーがオンのとき）"
+  "Go to People (while People is on)": "メンバーへ移動（メンバーがオンのとき）",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "「コンパクト」は行とサイドバーを詰め、「広め」は各タスクを大きなカードで表示します。",
+  "Roomy": "広め"
 }
