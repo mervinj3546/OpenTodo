@@ -564,7 +564,7 @@ const SOURCE_ICON: Record<SourceKind, IconName> = {
  * after the op was written), `rolled` while a repeating task rolls to its next date,
  * `restored` while Undo brings it back.
  */
-export type RowMotion = 'leave' | 'rolled' | 'restored'
+export type RowMotion = 'leave' | 'rolled' | 'restored' | 'arrived'
 
 /**
  * The compact shape (rows-v2 D8, task-list-presentation "One row on the board, in Plan
@@ -882,7 +882,7 @@ function FullRow({ task, contextual = false, project, labels = [], assignee, ass
       data-task-id={departing ? undefined : task.id}
       data-departing={departing ? task.id : undefined}
       data-rolled={motion === 'rolled' || undefined}
-      data-restored={motion === 'restored' || undefined}
+      data-restored={motion === 'restored' || undefined} data-arrived={motion === 'arrived' || undefined}
       aria-hidden={departing || undefined}
       inert={departing || undefined}
       data-depth={depth}

@@ -5,11 +5,12 @@ import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { db } from '../lib/db'
 import { readHapticsPref } from '../lib/haptics'
-import { createTask, mutate, resetDeviceId } from '../lib/ops'
+import { applyOps, createTask, mutate, resetDeviceId } from '../lib/ops'
 import { USER_PREFS_ID } from '../lib/userPrefs'
 import { runBulk } from './bulk/BulkActions'
 import { hideBulkToast } from './bulk/toastStore'
-import { canReflow, canVibrate, REFLOW_CAP, registerList, resetHaptics, success, tick, withListTransition } from './motion'
+import { canReflow, canVibrate, departures$, markArrived, markCompleted, REFLOW_CAP, registerList, resetDepartures, resetHaptics, success, tick, withListTransition } from './motion'
+import { noteArrived } from '../lib/arrivals'
 import { setDueWithUndo } from './undoable'
 
 type Update = () => Promise<void> | void
@@ -200,5 +201,47 @@ describe('haptic tick', () => {
     } finally {
       delete window.opentodoShell
     }
+  })
+})
+
+// OpenSpec change roomy-polish, task 1.2: a task the user adds arrives.
+describe('arrival', () => {
+  afterEach(() => { vi.useRealTimers(); resetDepartures() })
+
+  it('an add reported by the lib marks its rows arrived for the moment and the tint', () => {
+    vi.useFakeTimers()
+    noteArrived(['a', 'b'])
+    expect(departures$().get('a')).toBe('arrived')
+    expect(departures$().get('b')).toBe('arrived')
+    vi.advanceTimersByTime(400 + 250 - 1)
+    expect(departures$().get('a')).toBe('arrived')
+    vi.advanceTimersByTime(1)
+    expect(departures$().has('a')).toBe(false)
+  })
+
+  it('reduced motion: 120 ms; no motion: nothing', () => {
+    vi.useFakeTimers()
+    stubReduced(true)
+    markArrived(['r'])
+    vi.advanceTimersByTime(119)
+    expect(departures$().get('r')).toBe('arrived')
+    vi.advanceTimersByTime(1)
+    expect(departures$().has('r')).toBe(false)
+    document.documentElement.dataset.motion = 'none'
+    markArrived(['n'])
+    expect(departures$().has('n')).toBe(false)
+  })
+
+  // Task 1.6: only the user's own adds through the capture paths arrive.
+  it('a task from sync, or from createTask (assistant, rules, templates), does not arrive', async () => {
+    await createTask({ title: 'from a rule' })
+    await applyOps([{ id: crypto.randomUUID(), entity: 'task', entityId: 'remote-1', field: 'title', value: 'from the laptop', ts: Date.now(), device: 'laptop' }])
+    expect([...departures$().values()]).not.toContain('arrived')
+  })
+
+  it('completing an arriving task replaces the arrival with its departure', () => {
+    markArrived(['c'])
+    markCompleted('c')
+    expect(departures$().get('c')).toBe('leave')
   })
 })

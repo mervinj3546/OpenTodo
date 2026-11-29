@@ -613,6 +613,19 @@ describe('completion feedback (8.2) and the shared checkbox slot (8.3)', () => {
     await restored.unmount()
   })
 
+  // OpenSpec change roomy-polish, task 1.3: an arriving row is marked and takes input at once.
+  it('an arriving row is marked, keeps its task id and its check completes it', async () => {
+    let toggled = 0
+    const r = await render(<ul><TaskRow task={task({})} motion="arrived" selected={false} showProject={false} onToggle={() => { toggled++ }} onOpen={() => {}} /></ul>)
+    const li = r.container.querySelector('li')!
+    expect(li.hasAttribute('data-arrived')).toBe(true)
+    expect(li.getAttribute('data-task-id')).toBe('t')
+    expect(li.hasAttribute('inert')).toBe(false)
+    ;(r.container.querySelector('button[aria-label="Complete Task"]') as HTMLButtonElement).click()
+    expect(toggled).toBe(1)
+    await r.unmount()
+  })
+
   it('without a selection in progress the circle is the only box: hover and focus never swap in the selection box', async () => {
     let toggled = 0
     const r = await render(<ul><TaskRow task={task({})} selected={false} showProject={false} onToggle={() => { toggled++ }} onOpen={() => {}} onTick={() => {}} /></ul>)
