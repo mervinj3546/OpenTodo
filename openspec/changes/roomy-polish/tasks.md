@@ -18,6 +18,11 @@
 - [x] 3.1 `ui/foundations/Motion.stories.tsx`: an "Arrive" sequence on a row and on a roomy card, playable with the control, in both themes (verify: open the story in Storybook light and dark; `make ui-check` accessibility gate passes)
 - [x] 3.2 The reduced-motion and no-motion checks cover the new story (verify: `node scripts/ui-check/motion.mjs` passes, and fails if the reduced-motion rule for `[data-arrived]` is removed)
 
+## 5. Ready to drag on a phone (task-list-presentation "Ready-to-drag mark on a phone")
+
+- [x] 5.1 `PhoneRow` draws a hidden `[data-hold-grip]` grip in the check button; `index.css` shows it in place of the circle under `[data-touch-hold]` / `[data-dragging]`, and lifts the armed row (scale 1.03, `--shadow-3`, accent ring; no scale under reduced or no motion) (D8) (verify: a `PhoneRow` test that the grip is present and the check keeps its label; density.test.tsx stylesheet assertions; the drag script on `Screens/Phone/Shopping list, roomy` shows the grip and the lift when armed, and the order still changes)
+- [x] 5.2 `fork/FEATURES.md` and the changelog fragment name the ready-to-drag mark (verify: `make repo-check`)
+
 ## 4. Docs and fork bookkeeping
 
 - [x] 4.1 `fork/FEATURES.md`: the arrival (any density, upstream candidate) and the Roomy finish, with the new selectors added under "Fragile after an upgrade" (verify: the file names `data-arrived`, `--roomy-edge` and `lib/arrivals.ts`)
