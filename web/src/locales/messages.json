@@ -2628,6 +2628,7 @@
     "web/src/ui/NumberInput.tsx"
   ],
   "Billable": [
+    "web/src/app/filter/conditionText.ts",
     "web/src/app/task-detail/BillingGroup.tsx"
   ],
   "Billable tasks": [
