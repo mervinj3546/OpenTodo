@@ -57,6 +57,16 @@ In the iOS/Android shell, an image attachment opens in the app's own full-screen
 
 Files: `web/src/app/task-detail/ImageViewer.tsx`, `AttachmentsRow.tsx`, `web/src/lib/attachmentOpen.ts`, with tests `attachmentsRow.test.tsx` and `attachmentOpen.test.ts`. Upstream's #1823 (Quick Look) and #1824 cover nearby ground. Ours stays ahead of the Quick Look path. If upstream's version ever covers images in the shell, drop ours. The upstream PR was never opened.
 
+### No inline row expand; centred roomy cards (fork only, no OpenSpec change)
+
+| Piece | What it does | Where |
+| --- | --- | --- |
+| No row expand | Upstream's row-expand (disclosure chevron, Show details, → / ←) is off: `canExpand` is `false`, so a tap opens the task. The phone's "Expand subtasks" fold stays | `web/src/app/TaskRow.tsx` (comment `Fork: rows never expand in place`) |
+| Centred cards | Under Roomy the check and title sit mid-card, the same space above and below (overrides the check's `self-start` and the phone-width top margins) | `web/src/index.css`, the rules commented `Fork: the check and the title sit in the middle` and `Fork: centred` |
+| Tests | Upstream's expand tests are skipped (`describe.skip` / `it.skip`, comment `Fork:`) | `web/src/app/task-list/rowExpand.test.tsx`, `rowEditAction.test.tsx` |
+
+**After an upgrade:** `grep -n 'canExpand' web/src/app/TaskRow.tsx` still shows `false`; if upstream adds new expand tests they will fail and need the same skip. In Roomy, measure that a card's check has equal space above and below.
+
 ### Themes (not in git)
 
 Clear Sky Light / Dark are server themes in `local/themes/`, pushed with `local/themes/push.sh`. They live in the database, so a rebuild doesn't touch them.
