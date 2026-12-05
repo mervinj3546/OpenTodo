@@ -15,7 +15,7 @@ Settings → Appearance → Density offers **Compact · Comfortable · Roomy**. 
 | The setting | The third value, in control order compact, comfortable, roomy | `web/src/lib/appearance.ts` (`DENSITIES`), `web/src/app/AppearanceSection.tsx` (`DENSITY_LABEL`), `web/src/lib/settingsCopy.ts` (description), `internal/sync/ops.go` + `web/src/generated/opSchema.ts` (comment only) |
 | Wording | "Roomy" and the description "Compact tightens rows and the sidebar; Roomy draws each task as a larger card." in every locale. Japanese uses 広め, since ゆったり is already Comfortable | `web/src/locales/*.json`, `messages.json` |
 | Desktop / tablet rows (D1, D2, D4) | Each `.row-pad` task row is a card: raised tone, surface radius, 4 px gap, 48 px tall, title +2 px, 24 px check. On touch the grip is hidden. A list with no subtasks drops the fold arrow's empty slot | `web/src/index.css`, the blocks commented `roomy-density` (search `data-density="roomy"`) |
-| **Phone rows (D7)** | 1.11's phone screens draw rows with `PhoneRow` (`[data-phone-row]`), not `.row-pad`, and a list's rows share one card with hairlines. Under Roomy each phone row is its own card (`--radius-phone-card`, 4 px gap, no hairline, title at least 17 px) | `web/src/index.css`, the block "Roomy on the phone screens" after the other Roomy rules |
+| **Phone rows (D7)** | 1.11's phone screens draw rows with `PhoneRow` (`[data-phone-row]`), not `.row-pad`, and a list's rows share one card with hairlines. Under Roomy each phone row is its own card (`--radius-phone-card`, 4 px gap, no hairline, title at least 17 px). From 1.15 the phone's Trash, Month, Week agenda and Plan lists use `[data-phone-rows]` too, so they get the same cards | `web/src/index.css`, the block "Roomy on the phone screens" after the other Roomy rules |
 | Sidebar (D6) | A top-level project reads as a heading (title +2 px, weight 600, default text tone). Sub-projects are at least 16 px | `web/src/index.css`, `li[role="treeitem"][aria-level=…]` rules |
 | Tests | Stylesheet and behaviour assertions | `web/src/app/density.test.tsx` |
 | Workbench | `Screens/Phone/Shopping list, roomy` | `web/src/app/phone.stories.tsx` |
@@ -39,7 +39,7 @@ Any density. A task you add (quick add, the add sheet, the palette, paste, share
 
 | Piece | Where |
 | --- | --- |
-| The report: `addTasksUndoable` / `addTaskUndoable` call `noteArrived(ids)` before the write | `web/src/lib/arrivals.ts`, `web/src/lib/pasteTasks.ts` |
+| The report: `addTasksUndoable` / `addTaskUndoable` call `noteArrived(ids)` before the write; `arrivals.ts` registers a `resettable()` (upstream's `moduleState.test.ts` ceiling) | `web/src/lib/arrivals.ts`, `web/src/lib/pasteTasks.ts` |
 | The `arrived` departure, its timing and the reveal | `web/src/app/motion.ts` (`markArrived`), `web/src/app/task-list/arrivalReveal.ts` |
 | `data-arrived` on the row | `web/src/app/TaskRow.tsx`, `web/src/phone/screens/PhoneTaskRow.tsx`, `rowMotion()` in `web/src/app/task-list/TaskListRow.tsx` |
 | The motion | `web/src/index.css`, "New task arrival" (`row-arrive`, `row-arrive-tint`) |
@@ -70,3 +70,4 @@ Clear Sky Light / Dark are server themes in `local/themes/`, pushed with `local/
 ## Merged upstream (no longer carried)
 
 - quiet-unread (#1827), reusable-no-progress (#1840), reusable-completed (#1846), dash-ranges (#1843). All in 1.8–1.11.
+- A one-line switch label centred on the switch on a phone: upstream's phone-ease D5 (1.15, `pointer-coarse:items-center` in `web/src/ui/Switch.tsx`) does the same, so our commit was dropped at 1.16.
