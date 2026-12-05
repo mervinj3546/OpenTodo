@@ -1809,6 +1809,11 @@ html[dir='rtl'][data-phone-nav]::view-transition-old(root), html[dir='rtl'][data
 :root[data-density="roomy"] .row-pad [data-row-title] { font-size: calc(var(--ot-text-list) + 0.125rem); line-height: 1.5rem; }
 :root[data-density="roomy"] .row-pad [data-check-mark] { width: 1.5rem; height: 1.5rem; border-width: 1.5px; }
 :root[data-density="roomy"] .row-pad > [data-row-controls] { width: 1.5rem; height: 1.5rem; margin-top: 0; }
+/* Fork: the check and the title sit in the middle of the card, the same space above and below,
+   also where a touch screen grows the title's button to 44 px. */
+:root[data-density="roomy"] .row-pad:not([data-add-line]) { align-items: center; }
+:root[data-density="roomy"] .row-pad > [data-row-open] { justify-content: center; }
+:root[data-density="roomy"] .row-pad:not([data-add-line]) > [data-row-controls] { align-self: center; }
 @media screen and (width < 48rem) {
   :root[data-density="roomy"] .row-pad { padding-block: 0; }
   :root[data-density="roomy"] .row-pad > [data-row-open] { min-height: 3.5rem; padding-block: 1rem; }
@@ -1816,6 +1821,8 @@ html[dir='rtl'][data-phone-nav]::view-transition-old(root), html[dir='rtl'][data
   :root[data-density="roomy"] .row-pad > [data-row-controls] { margin-top: 1rem; }
   :root[data-density="roomy"] .row-pad [data-row-title] { font-size: max(1.0625rem, calc(var(--ot-text-list) + 0.125rem)); }
 }
+/* Fork: centred, so the top margins that line marks up with a top-aligned title go. */
+:root[data-density="roomy"] .row-pad:not([data-add-line]) > :not([data-row-open]) { margin-block: 0; }
 /* Fewer marks on a roomy card (roomy-density D4): the touch grip is hidden, since a long
    press then a move drags the row and Select tasks in the page menu starts a selection;
    the fold arrow's slot is dropped in a list where no row has subtasks, so the check sits
@@ -1832,7 +1839,7 @@ html[dir='rtl'][data-phone-nav]::view-transition-old(root), html[dir='rtl'][data
    each phone row is its own card with the phone card radius and a 4 px gap, and its title
    is at least 17 px. The row clips its swipe layers to its own corners. */
 :root[data-density="roomy"] [data-phone-rows] { overflow: visible; border-radius: 0; }
-:root[data-density="roomy"] [data-phone-row] { overflow: clip; border-radius: var(--radius-phone-card); }
+:root[data-density="roomy"] [data-phone-row] { overflow: clip; border-radius: var(--radius-phone-card); align-items: center; }
 :root[data-density="roomy"] [data-phone-row] + [data-phone-row]::before { display: none; }
 :root[data-density="roomy"] [data-phone-row] [data-row-title] { font-size: max(1.0625rem, calc(var(--ot-text-list) + 0.125rem)); }
 /* The roomy card's finish (appearance-preferences "Roomy card finish", roomy-polish D6):

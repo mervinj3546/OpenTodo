@@ -64,7 +64,8 @@ async function today(...titles: string[]) {
   return { ids, r }
 }
 
-describe('expanded rows', () => {
+// Fork: rows never expand in place (TaskRow canExpand is off).
+describe.skip('expanded rows', () => {
   it('→ shows the details under the selected row and ← hides them; focus stays on the row', async () => {
     const { ids, r } = await today('Pay rent')
     await act(async () => { await updateTask(ids[0], { description: 'Transfer **850** to the landlord', priority: 2, estimate_minutes: 20 }) })
@@ -260,7 +261,8 @@ describe('expanded rows', () => {
   })
 })
 
-describe('expanded rows in a saved view', () => {
+// Fork: rows never expand in place (TaskRow canExpand is off).
+describe.skip('expanded rows in a saved view', () => {
   it('→ and ← open and close the selected row; Esc closes it before the selection', async () => {
     await createTask({ title: 'Order the tiles', description: 'Ask for samples first.' })
     await createTask({ title: 'Measure the hall' })

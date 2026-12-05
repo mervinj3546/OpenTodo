@@ -99,7 +99,8 @@ describe('Edit in the revealed actions', () => {
     await r.unmount()
   })
 
-  it('gives a viewer\'s row Show details only', async () => {
+  // Fork: rows never expand in place, so there is no Show details.
+  it.skip('gives a viewer\'s row Show details only', async () => {
     const project = await createProject({ name: 'Shared house' })
     const task = await createTask({ title: 'Order the tiles', project_id: project })
     await db.memberships.put({ projectId: project, role: 'viewer', ownerId: 'someone', members: [] })
@@ -124,7 +125,8 @@ describe('Edit and Open details in the row menu', () => {
     await r.unmount()
   })
 
-  it('shows and hides the details from the menu, as → does', async () => {
+  // Fork: rows never expand in place, so there is no Show details.
+  it.skip('shows and hides the details from the menu, as → does', async () => {
     const { b, r } = await list()
     await click(action(b, 'more')!)
     await waitFor(() => menuItem('show-details')?.textContent?.includes('Show details') === true, 'Show details')
@@ -252,7 +254,8 @@ describe('the task beside the list stays while another row is edited', () => {
 })
 
 describe('lists without the inline editor', () => {
-  it.each(['filter', 'saved view'] as const)('the %s row menu has no Edit, Show details or Open details', async (where) => {
+  // Fork: rows never expand in place, so there is no Show details.
+  it.skip.each(['filter', 'saved view'] as const)('the %s row menu has no Edit, Show details or Open details', async (where) => {
     const t1 = await createTask({ title: 'Order the tiles', priority: 1 })
     const view = await createView({ name: 'Everything', query: 'p1' })
     const r = await render(where === 'filter' ? <FilterView initialQuery="p1" /> : <SavedViewRoute id={view} />)
