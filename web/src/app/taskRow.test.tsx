@@ -1191,7 +1191,8 @@ describe('vertical alignment with the completion circle (issue 2684)', () => {
         />
       </ul>,
     )
-    const slots = ['[data-leading-slot]', '[data-row-controls]', '[data-row-time]', '[data-row-trailing]', '[data-row-expand]', '[data-row-grip]']
+    // Fork: rows never expand in place, so there is no [data-row-expand] slot to check.
+    const slots = ['[data-leading-slot]', '[data-row-controls]', '[data-row-time]', '[data-row-trailing]', '[data-row-grip]']
     for (const sel of slots) {
       const el = r.container.querySelector<HTMLElement>(sel)!
       expect(el, sel).not.toBeNull()

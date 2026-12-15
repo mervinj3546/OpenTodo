@@ -345,9 +345,10 @@ export default function ShellChannelHost() {
     const send = () => {
       const now = appearanceNow()
       if (!now) return
+      // Fork: native screens draw no Roomy cards; they get Comfortable, as an official image would.
       const { mode, density } = now.appearance
       const textScale = textSize === 'default' ? undefined : TEXT_SCALE[textSize]
-      const theme = nativeTheme({ themes: now.themes, mode, density: density ?? 'comfortable', shown: effectiveSide(mode), probe: (side) => probeRoles(side), textScale })
+      const theme = nativeTheme({ themes: now.themes, mode, density: density === 'compact' ? 'compact' : 'comfortable', shown: effectiveSide(mode), probe: (side) => probeRoles(side), textScale })
       if (theme.id === sent) return
       sent = theme.id
       channel.event('theme', theme)

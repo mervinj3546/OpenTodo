@@ -8836,5 +8836,8 @@
   "Counts from the deadline of “{title}”.": "Počítá se od lhůty úkolu „{title}“.",
   "Counts from the due date of “{title}”.": "Počítá se od termínu úkolu „{title}“.",
   "Go to Goals (while Goals is on)": "Přejít na Záměry (když jsou Záměry zapnuté)",
-  "Go to People (while People is on)": "Přejít na Lidi (když jsou Lidé zapnutí)"
+  "Go to People (while People is on)": "Přejít na Lidi (když jsou Lidé zapnutí)",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Kompaktní zhustí řádky a postranní panel; Prostorné zobrazí každý úkol jako větší kartu.",
+  "Roomy": "Prostorné",
+  "Allow tasks to be children of other tasks": "Povolit, aby úkoly byly podúkoly jiných úkolů"
 }

@@ -92,7 +92,7 @@ describe('preference', () => {
 
   it('the phone screens draw each roomy row as its own card (roomy-density D7)', () => {
     expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-rows\] \{ overflow: visible; border-radius: 0; \}/)
-    expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \{ overflow: clip; border-radius: var\(--radius-phone-card\); \}/)
+    expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \{ overflow: clip; border-radius: var\(--radius-phone-card\); align-items: center; \}/)
     expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \+ \[data-phone-row\]::before \{ display: none; \}/)
     expect(css).toMatch(/:root\[data-density="roomy"\] \[data-phone-row\] \[data-row-title\] \{ font-size: max\(1\.0625rem, calc\(var\(--ot-text-list\) \+ 0\.125rem\)\); \}/)
     // After the phone list's own card and hairline rules, so Roomy wins at equal weight.

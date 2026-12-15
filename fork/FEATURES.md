@@ -13,7 +13,7 @@ Settings → Appearance → Density offers **Compact · Comfortable · Roomy**. 
 | Piece | What it does | Where |
 | --- | --- | --- |
 | The setting | The third value, in control order compact, comfortable, roomy | `web/src/lib/appearance.ts` (`DENSITIES`), `web/src/app/AppearanceSection.tsx` (`DENSITY_LABEL`), `web/src/lib/settingsCopy.ts` (description), `internal/sync/ops.go` + `web/src/generated/opSchema.ts` (comment only) |
-| Wording | "Roomy" and the description "Compact tightens rows and the sidebar; Roomy draws each task as a larger card." in every locale. Japanese uses 広め, since ゆったり is already Comfortable | `web/src/locales/*.json`, `messages.json` |
+| Wording | "Roomy" and the description "Compact tightens rows and the sidebar; Roomy draws each task as a larger card." in every locale. Japanese uses 広め, since ゆったり is already Comfortable; Czech (added upstream in 1.21) uses Prostorné | `web/src/locales/*.json`, `messages.json` |
 | Desktop / tablet rows (D1, D2, D4) | Each `.row-pad` task row is a card: raised tone, surface radius, 4 px gap, 48 px tall, title +2 px, 24 px check. On touch the grip is hidden. A list with no subtasks drops the fold arrow's empty slot | `web/src/index.css`, the blocks commented `roomy-density` (search `data-density="roomy"`) |
 | **Phone rows (D7)** | 1.11's phone screens draw rows with `PhoneRow` (`[data-phone-row]`), not `.row-pad`, and a list's rows share one card with hairlines. Under Roomy each phone row is its own card (`--radius-phone-card`, 4 px gap, no hairline, title at least 17 px). From 1.15 the phone's Trash, Month, Week agenda and Plan lists use `[data-phone-rows]` too, so they get the same cards | `web/src/index.css`, the block "Roomy on the phone screens" after the other Roomy rules |
 | Sidebar (D6) | A top-level project reads as a heading (title +2 px, weight 600, default text tone). Sub-projects are at least 16 px | `web/src/index.css`, `li[role="treeitem"][aria-level=…]` rules |
@@ -23,6 +23,8 @@ Settings → Appearance → Density offers **Compact · Comfortable · Roomy**. 
 | **Card finish (roomy-polish D6, D7)** | A 1 px edge from the text colour (`--roomy-edge`, `--row-ring`): a faint lift in light, a top highlight in dark, the high-contrast border under high contrast. 8 px between cards. On touch the card dips to 98.5 % on `data-touch-press` (the `scale` property, so it composes with the hold's rise) | `web/src/index.css`, the block "The roomy card's finish" after the phone rules |
 
 Dropped: **D5, a large project title on a phone.** From 1.11 upstream's phone screens show it in every density.
+
+**Native screens (1.20+, beta).** The iPhone app can draw Today, lists and quick add natively instead of with the web app. Roomy is web CSS, so those native screens never show cards: keep Native screens off to see Roomy. `web/src/app/ShellChannelHost.tsx` (comment `Fork: native screens`) sends Roomy to them as Comfortable, since their theme type only knows compact and comfortable.
 
 **Fragile after an upgrade:** Roomy is pure CSS keyed on upstream's markup (`data-touch-press`, `.row-pad`, `[data-row-title]`, `[data-check-mark]`, `[data-row-open]`, `[data-row-grip]`, `[data-leading-slot]`, `[data-phone-row]`, `[data-phone-rows]`, `[data-sidebar-item]`). A rebase can merge cleanly while the look silently stops applying, which is what happened at 1.11. After each upgrade:
 
