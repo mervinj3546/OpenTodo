@@ -1119,7 +1119,6 @@
   "Community": "Komunita",
   "Community translation, some text in English": "Komunitní překlad, část textu v angličtině",
   "Compact": "Kompaktní",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Kompaktní zhustí řádky, záhlaví a postranní panel; dotykové cíle zůstanou v plné velikosti.",
   "Compare the samples in daylight and in the evening before ordering.": "Porovnej vzorky za denního světla a večer, než objednáš.",
   "Comparison": "Porovnání",
   "Compatible endpoint": "Kompatibilní endpoint",
@@ -8201,5 +8200,8 @@
   "Copy subtasks to project": "Kopírovat podúkoly do projektu",
   "Copied {subtasks} to {target}": "{subtasks} zkopírováno do {target}",
   "Share with": "Sdílet s",
-  "Nobody": "Nikým"
+  "Nobody": "Nikým",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Kompaktní zhustí řádky a postranní panel; Prostorné zobrazí každý úkol jako větší kartu.",
+  "Roomy": "Prostorné",
+  "Allow tasks to be children of other tasks": "Povolit, aby úkoly byly podúkoly jiných úkolů"
 }

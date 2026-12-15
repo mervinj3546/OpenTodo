@@ -362,8 +362,7 @@ export function useListModel(route: ListRoute, userId?: string) {
   // Completed tasks differs from the mode's default (today-show-completed D2).
   const todayOrder = route.view === 'today' || route.view === 'upcoming' ? accountPrefs?.today_manual_order : undefined
   const todayChanged = route.view === 'today' && (!!todayOrder?.length || doneTodayChanged(accountPrefs))
-  // Allow tasks to be children of other tasks (roomy-polish D9): one account switch, offered where lists nest.
-  const dragNest = allowsDragNest(accountPrefs)
+  const dragNest = allowsDragNest(accountPrefs) // Allow tasks to be children of other tasks (roomy-polish D9): one account switch, offered where lists nest.
   const nesting = useMemo(() => (route.view === 'project' || route.view === 'inbox') && !layout.board ? { allowed: dragNest, onChange: (on: boolean) => act(setDragNest(on)) } : undefined, [route.view, layout.board, dragNest])
   const listDisplay = useListDisplay(display, displayScope, builtin || route.view === 'label' || layout.viewMode === 'list', sortFields, account, todayChanged, nesting)
   const savedOrder = route.view === 'label' ? labelRow?.manual_order : todayOrder
