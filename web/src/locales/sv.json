@@ -1172,7 +1172,6 @@
   "Community": "Community",
   "Community translation, some text in English": "Communityöversättning, viss text på engelska",
   "Compact": "Kompakt",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Kompakt gör rader, rubriker och sidofältet tätare; tryckytorna behåller full storlek.",
   "Compare the samples in daylight and in the evening before ordering.": "Jämför proverna i dagsljus och i kvällsljus innan du beställer.",
   "Comparison": "Jämförelse",
   "Compatible endpoint": "Kompatibel slutpunkt",
@@ -8836,5 +8835,8 @@
   "Counts from the deadline of “{title}”.": "Räknas från deadlinen för ”{title}”.",
   "Counts from the due date of “{title}”.": "Räknas från det planerade datumet för ”{title}”.",
   "Go to Goals (while Goals is on)": "Gå till Mål (medan Mål är på)",
-  "Go to People (while People is on)": "Gå till Personer (medan Personer är på)"
+  "Go to People (while People is on)": "Gå till Personer (medan Personer är på)",
+  "Roomy": "Rymlig",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Kompakt gör rader och sidofältet tätare; Rymlig visar varje uppgift som ett större kort.",
+  "Allow tasks to be children of other tasks": "Tillåt att uppgifter blir underuppgifter till andra uppgifter"
 }
