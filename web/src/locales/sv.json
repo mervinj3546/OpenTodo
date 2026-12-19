@@ -1177,7 +1177,6 @@
   "Community": "Community",
   "Community translation, some text in English": "Communityöversättning, viss text på engelska",
   "Compact": "Kompakt",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Kompakt gör rader, rubriker och sidofältet tätare; tryckytorna behåller full storlek.",
   "Compare the samples in daylight and in the evening before ordering.": "Jämför proverna i dagsljus och i kvällsljus innan du beställer.",
   "Comparison": "Jämförelse",
   "Compatible endpoint": "Kompatibel slutpunkt",
@@ -9039,5 +9038,8 @@
   "Turn into a project": "Gör om till ett projekt",
   "Its subtasks become the project’s tasks": "Dess deluppgifter blir projektets uppgifter",
   "Turned into a project": "Omgjord till ett projekt",
-  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Gå upp till den valda uppgiftens sektionsrubrik: . öppnar dess meny, F2 byter namn, Alt+↑ / Alt+↓ flyttar den"
+  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Gå upp till den valda uppgiftens sektionsrubrik: . öppnar dess meny, F2 byter namn, Alt+↑ / Alt+↓ flyttar den",
+  "Roomy": "Rymlig",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Kompakt gör rader och sidofältet tätare; Rymlig visar varje uppgift som ett större kort.",
+  "Allow tasks to be children of other tasks": "Tillåt att uppgifter blir underuppgifter till andra uppgifter"
 }
