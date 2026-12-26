@@ -1191,7 +1191,6 @@
   "Community": "Comunitat",
   "Community translation, some text in English": "Traducció de la comunitat, alguns textos en anglès",
   "Compact": "Compacte",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Compacte redueix les files, les capçaleres i la barra lateral; les zones tàctils mantenen la mida completa.",
   "Compare the samples in daylight and in the evening before ordering.": "Compara les mostres amb llum de dia i al vespre abans de fer la comanda.",
   "Comparison": "Comparació",
   "Compatible endpoint": "Endpoint compatible",
@@ -9039,5 +9038,8 @@
   "Turn into a project": "Converteix en projecte",
   "Its subtasks become the project’s tasks": "Les seves subtasques passen a ser les tasques del projecte",
   "Turned into a project": "Convertida en projecte",
-  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Puja a l’encapçalament de la secció de la tasca seleccionada: . n’obre el menú, F2 la reanomena, Alt+↑ / Alt+↓ la mouen"
+  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Puja a l’encapçalament de la secció de la tasca seleccionada: . n’obre el menú, F2 la reanomena, Alt+↑ / Alt+↓ la mouen",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Compacte redueix les files i la barra lateral; Espaiós mostra cada tasca com una targeta més gran.",
+  "Roomy": "Espaiós",
+  "Allow tasks to be children of other tasks": "Permet que les tasques siguin subtasques d’altres tasques"
 }

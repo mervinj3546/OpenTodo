@@ -1191,7 +1191,6 @@
   "Community": "Fællesskabet",
   "Community translation, some text in English": "Fællesskabsoversættelse – nogle tekster er på engelsk",
   "Compact": "Kompakt",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Kompakt strammer rækker, sidehoveder og sidepaneln; berøringsmål forbliver i fuld størrelse.",
   "Compare the samples in daylight and in the evening before ordering.": "Sammenlign prøverne i dagslys og om aftenen før bestilling.",
   "Comparison": "Sammenligning",
   "Compatible endpoint": "Kompatibelt endepunkt",
@@ -9039,5 +9038,8 @@
   "Turn into a project": "Lav om til et projekt",
   "Its subtasks become the project’s tasks": "Dens underopgaver bliver projektets opgaver",
   "Turned into a project": "Lavet om til et projekt",
-  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Gå op til den valgte opgaves sektionsoverskrift: . åbner dens menu, F2 omdøber den, Alt+↑ / Alt+↓ flytter den"
+  "Go up to the selected task’s section heading: . opens its menu, F2 renames it, Alt+↑ / Alt+↓ move it": "Gå op til den valgte opgaves sektionsoverskrift: . åbner dens menu, F2 omdøber den, Alt+↑ / Alt+↓ flytter den",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Kompakt strammer rækker og sidepanelet; Rummelig viser hver opgave som et større kort.",
+  "Roomy": "Rummelig",
+  "Allow tasks to be children of other tasks": "Tillad, at opgaver er delopgaver af andre opgaver"
 }
