@@ -1186,7 +1186,6 @@
   "Community": "Comunitat",
   "Community translation, some text in English": "Traducció de la comunitat, alguns textos en anglès",
   "Compact": "Compacte",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Compacte redueix les files, les capçaleres i la barra lateral; les zones tàctils mantenen la mida completa.",
   "Compare the samples in daylight and in the evening before ordering.": "Compara les mostres amb llum de dia i al vespre abans de fer la comanda.",
   "Comparison": "Comparació",
   "Compatible endpoint": "Endpoint compatible",
@@ -8836,5 +8835,8 @@
   "Counts from the deadline of “{title}”.": "Compta des de la data de venciment de «{title}».",
   "Counts from the due date of “{title}”.": "Compta des de la data prevista de «{title}».",
   "Go to Goals (while Goals is on)": "Ves a Objectius (mentre Objectius està activat)",
-  "Go to People (while People is on)": "Ves a Persones (mentre Persones està activat)"
+  "Go to People (while People is on)": "Ves a Persones (mentre Persones està activat)",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Compacte redueix les files i la barra lateral; Espaiós mostra cada tasca com una targeta més gran.",
+  "Roomy": "Espaiós",
+  "Allow tasks to be children of other tasks": "Permet que les tasques siguin subtasques d’altres tasques"
 }

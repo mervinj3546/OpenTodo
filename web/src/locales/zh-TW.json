@@ -1186,7 +1186,6 @@
   "Community": "社群",
   "Community translation, some text in English": "社群翻譯，部分文字為英文",
   "Compact": "精簡",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "精簡模式會縮緊列、標題與側邊欄；觸控目標仍維持完整大小。",
   "Compare the samples in daylight and in the evening before ordering.": "訂購前請在日光與晚間環境下比較樣本。",
   "Comparison": "比較",
   "Compatible endpoint": "相容端點",
@@ -8836,5 +8835,8 @@
   "Counts from the deadline of “{title}”.": "從「{title}」的截止日期起算。",
   "Counts from the due date of “{title}”.": "從「{title}」的到期日起算。",
   "Go to Goals (while Goals is on)": "前往目標（啟用目標功能時）",
-  "Go to People (while People is on)": "前往人員（啟用人員功能時）"
+  "Go to People (while People is on)": "前往人員（啟用人員功能時）",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "精簡模式會縮緊列與側邊欄；寬鬆模式將每個任務顯示為較大的卡片。",
+  "Roomy": "寬鬆",
+  "Allow tasks to be children of other tasks": "允許任務成為其他任務的子任務"
 }
