@@ -1222,7 +1222,6 @@
   "Community": "Спільнота",
   "Community translation, some text in English": "Переклад спільноти, деякі тексти англійською",
   "Compact": "Компактний режим",
-  "Compact tightens rows, headers and the sidebar; touch targets stay full size.": "Компактний режим звужує рядки, заголовки та бічну панель; цільові елементи дотику залишаються повного розміру.",
   "Compare the samples in daylight and in the evening before ordering.": "Порівняйте зразки за денного світла та ввечері перед замовленням.",
   "Comparison": "Порівняння",
   "Compatible endpoint": "Сумісна кінцева точка",
@@ -8836,5 +8835,8 @@
   "Counts from the deadline of “{title}”.": "Відлічується від кінцевого терміну «{title}».",
   "Counts from the due date of “{title}”.": "Відлічується від терміну виконання «{title}».",
   "Go to Goals (while Goals is on)": "Перейти до цілей (коли цілі ввімкнено)",
-  "Go to People (while People is on)": "Перейти до людей (коли «Люди» ввімкнено)"
+  "Go to People (while People is on)": "Перейти до людей (коли «Люди» ввімкнено)",
+  "Roomy": "Просторо",
+  "Compact tightens rows and the sidebar; Roomy draws each task as a larger card.": "Компактний режим звужує рядки та бічну панель; Просторо показує кожне завдання як більшу картку.",
+  "Allow tasks to be children of other tasks": "Дозволити завданням бути підзавданнями інших завдань"
 }
