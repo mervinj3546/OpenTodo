@@ -2016,6 +2016,9 @@
     "web/src/app/WebhooksPanel.tsx",
     "web/src/lib/settingsCopy.ts"
   ],
+  "Allow tasks to be children of other tasks": [
+    "web/src/app/views/DisplayOptionsBody.tsx"
+  ],
   "Allow this provider": [
     "web/src/app/assistant/AssistantSettings.tsx"
   ],
@@ -18537,6 +18540,7 @@
     "web/src/app/locations/PlacesView.tsx",
     "web/src/app/notes/NotesStream.tsx",
     "web/src/app/people/CircleForm.tsx",
+    "web/src/app/people/LineForm.tsx",
     "web/src/app/people/PersonForm.tsx",
     "web/src/app/people/PersonTies.tsx",
     "web/src/app/profile/ProfileSection.tsx",
@@ -31437,8 +31441,5 @@
   ],
   "⤼ Skip": [
     "web/src/app/RecurrenceField.tsx"
-  ],
-  "Allow tasks to be children of other tasks": [
-    "web/src/app/views/DisplayOptionsBody.tsx"
   ]
 }

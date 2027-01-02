@@ -21,8 +21,8 @@ import { useStartHoldOption, useTodayViewOption } from './useTodayView'
 export function useListDisplay(display: ListDisplay | undefined, scope: DisplayScope | null, shown: boolean, sortFields: readonly FieldDef[], account: RowLayout, todayChanged = false, people = 0, board = false, nest?: { prefs: Pick<UserPrefs, 'drag_nest'> | null | undefined; offered: boolean }): { control: ReactNode; panel: (lead: ReactNode, trigger?: ReactNode) => ReactNode; onReorder: () => void; tilesShown: boolean; dragNest: boolean } {
   // Allow tasks to be children of other tasks (roomy-polish D9): one account switch, offered where lists nest.
   const dragNest = allowsDragNest(nest?.prefs)
-  const offered = !!nest?.offered
-  const nesting = useMemo(() => offered ? { allowed: dragNest, onChange: (on: boolean) => act(setDragNest(on)) } : undefined, [offered, dragNest])
+  const nestOffered = !!nest?.offered
+  const nesting = useMemo(() => nestOffered ? { allowed: dragNest, onChange: (on: boolean) => act(setDragNest(on)) } : undefined, [nestOffered, dragNest])
   // Today's tiles (phone-today-tiles-option D1): shown unless this device hides them; Cards is offered on a phone's Today only.
   const tiles = useTodayTiles(!useMediaQuery(DESKTOP_HEADER_QUERY) && scope?.kind === 'today')
   // Today's Also show (today-also-shows): a saved view Today lists too.
